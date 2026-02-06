@@ -133,7 +133,7 @@ export default function Home() {
             playsInline
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="https://player.vimeo.com/progressive_redirect/playback/724393666/rendition/720p/file.mp4?loc=external&signature=4948a7b3c66f6f96623e1b782987009363359654519958190768e1694f291350" type="video/mp4" />
+            <source src="/skinclinic.mp4" type="video/mp4" />
           </video>
           {/* Overlay Layers */}
           <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px]" />
@@ -217,7 +217,7 @@ export default function Home() {
               <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_30s_linear_infinite]">
                 <path id="circlePath1" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" className="fill-none" />
                 <text className="text-[14px] font-bold fill-primary tracking-[0.25em] uppercase">
-                  <textPath href="#circlePath1" startOffset="0%">* Skin Secret * Skin Secret * Skin Secret * Skin Secret</textPath>
+                  <textPath href="#circlePath1" startOffset="0%">* Skin clinic * Skin clinic * Skin clinic * Skin clinic</textPath>
                 </text>
               </svg>
             </div>
@@ -342,23 +342,30 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="container mx-auto px-4 my-32 reveal-item">
-        <div className="bg-primary rounded-[4rem] md:rounded-[5rem] p-12 md:p-24 text-center space-y-10 text-primary-foreground shadow-3xl relative overflow-hidden">
+        <div className="bg-primary rounded-[2.5rem] md:rounded-[5rem] p-8 md:p-24 text-center space-y-10 text-primary-foreground shadow-3xl relative overflow-hidden group">
+          {/* Decorative background elements */}
           <div className="absolute inset-0 opacity-10 pointer-events-none">
              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" strokeWidth="1"/></pattern></defs>
                 <rect width="100%" height="100%" fill="url(#grid)" />
              </svg>
           </div>
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700" />
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-accent/20 rounded-full blur-3xl group-hover:bg-accent/30 transition-all duration-700" />
+
           <div className="relative z-10 space-y-8">
-            <h2 className="text-5xl md:text-8xl font-headline font-bold leading-none tracking-tighter">
-              Ready to reveal your <br /> skin's secret?
+            <h2 className="text-4xl md:text-7xl lg:text-8xl font-headline font-bold leading-[1.1] tracking-tighter">
+              Ready to reveal your <br className="hidden md:block" /> <span className="italic">skin's secret?</span>
             </h2>
-            <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto font-medium leading-relaxed">
+            <p className="text-lg md:text-2xl opacity-90 max-w-2xl mx-auto font-medium leading-relaxed">
               Join thousands of happy patients in Angamaly. Book your consultation today and start your journey towards healthy, radiant skin.
             </p>
             <div className="pt-8">
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/95 rounded-[2rem] px-12 py-8 text-2xl font-headline shadow-2xl transition-all hover:scale-105">
-                <Link href="/booking">Book Your Appointment</Link>
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/95 rounded-2xl md:rounded-[2rem] px-8 md:px-12 py-5 md:py-8 text-xl md:text-2xl font-headline shadow-2xl transition-all hover:scale-105 active:scale-95 group">
+                <Link href="/booking" className="flex items-center gap-3">
+                  Book Your Appointment
+                  <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-2" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -367,4 +374,3 @@ export default function Home() {
     </div>
   );
 }
-
