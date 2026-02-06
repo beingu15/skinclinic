@@ -10,6 +10,7 @@ export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-clinic");
   const treatmentWomanImage = PlaceHolderImages.find(img => img.id === "about-treatment-woman");
   const doctorImage = PlaceHolderImages.find(img => img.id === "doctor-veena");
+  const whyUsImage = PlaceHolderImages.find(img => img.id === "service-facial");
 
   const quickServices = [
     { title: "Advanced Facials", icon: <Sparkles className="h-6 w-6" />, desc: "Rejuvenating treatments tailored to your skin type." },
@@ -53,8 +54,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* New "More About Us" Section based on image */}
-      <section className="bg-[#fdfcf0]/50 py-20 overflow-hidden">
+      {/* Treatments Intro Section */}
+      <section className="bg-secondary/20 py-20 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="space-y-2 mb-10">
             <p className="text-primary font-medium tracking-tight">More About Us</p>
@@ -77,20 +78,76 @@ export default function Home() {
               )}
             </div>
 
-            {/* Skin Secret Stamp Overlay */}
+            {/* Rotating Stamp */}
             <div className="absolute -bottom-6 -right-6 md:-right-12 w-40 h-40 md:w-56 md:h-56 select-none opacity-90">
               <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_20s_linear_infinite]">
                 <path
-                  id="circlePath"
+                  id="circlePath1"
                   d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
                   className="fill-none"
                 />
                 <text className="text-[16px] font-bold fill-primary tracking-[0.2em] uppercase">
-                  <textPath href="#circlePath" startOffset="0%">
+                  <textPath href="#circlePath1" startOffset="0%">
                     * Skin Secret * Skin Secret * Skin Secret * Skin Secret
                   </textPath>
                 </text>
               </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section (Based on reference image) */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto space-y-12">
+            <div className="relative">
+              {/* Arched Image Header */}
+              <div className="relative w-full aspect-[16/9] rounded-t-[20rem] overflow-hidden bg-secondary/30">
+                {whyUsImage && (
+                  <Image
+                    src={whyUsImage.imageUrl}
+                    alt="Why Choose Us"
+                    fill
+                    className="object-cover"
+                    data-ai-hint={whyUsImage.imageHint}
+                  />
+                )}
+                {/* Stamp Overlay */}
+                <div className="absolute top-1/2 right-10 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48">
+                   <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_30s_linear_infinite] opacity-40">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary/20" />
+                    <path
+                      id="circlePathWhy"
+                      d="M 100, 100 m -60, 0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"
+                      className="fill-none"
+                    />
+                    <text className="text-[14px] font-bold fill-foreground tracking-[0.2em] uppercase">
+                      <textPath href="#circlePathWhy" startOffset="0%">
+                        * Skin Secret * Skin Secret * Skin Secret *
+                      </textPath>
+                    </text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start pt-10">
+              <div className="space-y-6">
+                <h3 className="text-3xl font-headline font-bold text-foreground">Why Dr. Veena's Skin Clinic</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  We believe that every skin type is unique, And so we offer personalized Skin, Hair and Laser treatments tailored to your individual needs.
+                </p>
+              </div>
+              <div className="space-y-6">
+                <h3 className="text-3xl font-headline font-bold text-foreground">World-Class Technology</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Where Advanced Skin Science Comes Alive, we invest only in Technologies that are globally trusted, FDA-cleared, and clinically validated.
+                </p>
+                <Link href="/doctors" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all group">
+                  More About Us <ArrowRight className="h-5 w-5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -116,7 +173,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Dr. Veena (Original section preserved) */}
+      {/* About Dr. Veena */}
       <section className="bg-secondary/30 py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
