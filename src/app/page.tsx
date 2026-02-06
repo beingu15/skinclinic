@@ -125,7 +125,7 @@ export default function Home() {
   return (
     <div ref={containerRef} className="flex flex-col gap-0 pb-12 overflow-x-hidden">
       {/* Hero Section with Video Background */}
-      <section className="relative min-h-[90vh] flex items-center pt-16 overflow-hidden">
+      <section className="relative min-h-[85vh] flex items-center pt-16 overflow-hidden">
         <div className="absolute inset-0 -z-20">
           <video
             autoPlay
@@ -134,7 +134,7 @@ export default function Home() {
             playsInline
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="/skinclinic.mp4" type="video/mp4" />
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-to-her-face-in-front-of-a-1215-large.mp4" type="video/mp4" />
           </video>
           {/* Overlay Layers */}
           <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px]" />
@@ -168,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* Quick Stats */}
-      <section className="py-16 bg-white border-y border-primary/5">
+      <section className="py-12 bg-white border-y border-primary/5">
          <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
                {[
@@ -192,7 +192,7 @@ export default function Home() {
       </section>
 
       {/* Editorial Section - More About Us */}
-      <section className="bg-secondary/20 py-16 md:py-20 overflow-hidden relative border-b border-primary/5">
+      <section className="bg-secondary/20 py-12 md:py-16 overflow-hidden relative border-b border-primary/5">
         <div className="container mx-auto px-4 text-center space-y-10 relative z-10">
           <div className="space-y-4 reveal-item">
             <p className="text-primary font-bold tracking-[0.3em] uppercase text-[10px] md:text-xs">A New Approach</p>
@@ -227,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* Dr. Veena Introduction Section */}
-      <section className="py-20 md:py-24 bg-white overflow-hidden">
+      <section className="py-16 md:py-20 bg-white overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal-item">
             <div className="space-y-6 md:order-1 order-2">
@@ -262,7 +262,7 @@ export default function Home() {
       </section>
 
       {/* Technology Section */}
-      <section className="py-20 md:py-24 bg-white border-t border-primary/5">
+      <section className="py-16 md:py-20 bg-white border-t border-primary/5">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center reveal-item">
              <div className="relative">
@@ -296,8 +296,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Carousel */}
-      <section className="py-20 md:py-24 bg-secondary/10 overflow-hidden relative">
+      {/* Testimonials Carousel Section - Placed after Technology */}
+      <section className="py-16 md:py-20 bg-secondary/10 overflow-hidden relative">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Fixed Header Column */}
@@ -376,8 +376,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="container mx-auto px-4 my-16 md:my-20 reveal-item">
+      {/* Final CTA Section */}
+      <section className="container mx-auto px-4 my-12 md:my-16 reveal-item">
         <div className="bg-primary rounded-[2rem] md:rounded-[5rem] p-8 md:p-20 text-center space-y-8 text-primary-foreground shadow-3xl relative overflow-hidden group">
           {/* Decorative background elements */}
           <div className="absolute inset-0 opacity-10 pointer-events-none">
