@@ -58,7 +58,7 @@ export default function Home() {
       <section className="bg-secondary/20 py-20 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="space-y-2 mb-10">
-            <p className="text-primary font-medium tracking-tight">More About Us</p>
+            <p className="text-primary font-bold tracking-tight">More About Us</p>
             <h2 className="text-5xl md:text-6xl font-headline font-bold text-foreground leading-tight">
               Dr. Veena's <br />
               <span className="italic font-normal">treatments</span>
@@ -97,7 +97,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Choose Us Section (Based on reference image) */}
+      {/* Why Choose Us Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto space-y-12">
@@ -136,7 +136,7 @@ export default function Home() {
               <div className="space-y-6">
                 <h3 className="text-3xl font-headline font-bold text-foreground">Why Dr. Veena's Skin Clinic</h3>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  We believe that every skin type is unique, And so we offer personalized Skin, Hair and Laser treatments tailored to your individual needs.
+                  We believe that every skin type is unique, and so we offer personalized Skin, Hair and Laser treatments tailored to your individual needs.
                 </p>
               </div>
               <div className="space-y-6">
@@ -153,28 +153,64 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust & Features */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {quickServices.map((service, idx) => (
-            <Card key={idx} className="border-none bg-primary/10 hover:bg-primary/20 transition-all duration-300 shadow-lg">
-              <CardContent className="p-8 space-y-4">
-                <div className="bg-white p-3 rounded-full w-fit text-accent shadow-sm">
-                  {service.icon}
-                </div>
-                <h3 className="text-2xl font-headline font-bold text-primary">{service.title}</h3>
-                <p className="text-muted-foreground">{service.desc}</p>
-                <Link href="/services" className="inline-flex items-center text-accent font-bold group">
-                  Learn more <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
+      {/* Testimonials Section (Requested Design) */}
+      <section className="py-24 bg-secondary/10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto space-y-12">
+            <div className="space-y-4">
+              <p className="text-primary font-bold tracking-tight">Testimonials</p>
+              <h2 className="text-5xl md:text-6xl font-headline font-bold text-foreground leading-tight">
+                Stories of our <br />
+                <span className="italic font-normal">clients</span>
+              </h2>
+            </div>
+
+            <div className="relative pt-12">
+               {/* Quote Mark Decoration */}
+               <div className="text-primary opacity-10 absolute -top-8 -left-8 select-none pointer-events-none">
+                 <svg width="120" height="120" viewBox="0 0 24 24" fill="currentColor">
+                   <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C20.1216 16 21.017 16.8954 21.017 18V21C21.017 22.1046 20.1216 23 19.017 23H16.017C14.9124 23 14.017 22.1046 14.017 21ZM14.017 21C14.017 21.9215 13.5137 22.7237 12.7663 23.149C11.5369 23.8436 10.017 23.2797 10.017 21.8614V17.017C10.017 14.017 11.017 11.017 14.017 9.017C14.017 9.017 15.017 10.017 14.017 11.017C12.017 12.517 12.017 14.017 12.017 15.017H14.017C15.1216 15.017 16.017 15.9124 16.017 17.017V21H14.017ZM3.017 21L3.017 18C3.017 16.8954 3.91243 16 5.017 16H8.017C9.12157 16 10.017 16.8954 10.017 18V21C10.017 22.1046 9.12157 23 8.017 23H5.017C3.91243 23 3.017 22.1046 3.017 21ZM3.017 21C3.017 21.9215 2.51368 22.7237 1.76632 23.149C0.53691 23.8436 -0.983 23.2797 -0.983 21.8614V17.017C-0.983 14.017 0.017 11.017 3.017 9.017C3.017 9.017 4.017 10.017 3.017 11.017C1.017 12.517 1.017 14.017 1.017 15.017H3.017C4.12157 15.017 5.017 15.9124 5.017 17.017V21H3.017Z" />
+                 </svg>
+               </div>
+
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+                 <div className="space-y-6">
+                    <p className="text-2xl md:text-3xl text-foreground/80 leading-relaxed font-body">
+                      "Dr. Veena is the best doctor that exists in Angamaly today. You can very well go to her and trust that she will give you the best solution to all your problems."
+                    </p>
+                    <div className="pt-4 border-t border-primary/10">
+                      <p className="text-xl font-bold text-primary">Lakshmi Menon</p>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wider">Airhostess</p>
+                    </div>
+                 </div>
+
+                 <div className="space-y-6 hidden md:block">
+                    <p className="text-2xl md:text-3xl text-foreground/80 leading-relaxed font-body">
+                      "I am really impressed with the results. My skin patches were cleared within a few sessions. Thank you for the care and honest advice."
+                    </p>
+                    <div className="pt-4 border-t border-primary/10">
+                      <p className="text-xl font-bold text-primary">Layan</p>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wider">Doctor</p>
+                    </div>
+                 </div>
+               </div>
+
+               <div className="pt-16 flex items-center justify-between mt-12">
+                 <div className="flex gap-2">
+                    <div className="h-1 w-16 bg-primary rounded-full" />
+                    <div className="h-1 w-16 bg-primary/10 rounded-full" />
+                 </div>
+                 <Link href="/gallery" className="inline-flex items-center gap-2 text-foreground font-bold hover:text-primary transition-all group">
+                    See More Stories <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                 </Link>
+               </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* About Dr. Veena */}
-      <section className="bg-secondary/30 py-20">
+      <section className="bg-white py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
             {doctorImage && (
@@ -216,49 +252,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="text-4xl font-headline font-bold text-primary">What Our Patients Say</h2>
-          <div className="flex justify-center gap-1">
-            {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="h-5 w-5 fill-accent text-accent" />)}
-          </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            {
-              text: "Dr. Veena completely transformed my skin. My adult acne is finally gone after years of struggle.",
-              author: "Priya Sharma",
-              image: "https://picsum.photos/seed/p1/100/100"
-            },
-            {
-              text: "The clinic environment is so serene. The staff is professional and the results from my laser treatment were incredible.",
-              author: "Rahul Varma",
-              image: "https://picsum.photos/seed/p2/100/100"
-            },
-            {
-              text: "Highly recommend for any aesthetic concerns. Very honest consultation and natural-looking results.",
-              author: "Ananya Iyer",
-              image: "https://picsum.photos/seed/p3/100/100"
-            }
-          ].map((t, idx) => (
-            <Card key={idx} className="bg-background border-none shadow-md">
-              <CardContent className="p-8 space-y-6 text-center italic text-muted-foreground">
-                <p>"{t.text}"</p>
-                <div className="flex flex-col items-center gap-2 not-italic">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden">
-                    <Image src={t.image} alt={t.author} fill className="object-cover" />
-                  </div>
-                  <span className="font-bold text-primary">{t.author}</span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
       {/* Call to Action */}
-      <section className="container mx-auto px-4">
+      <section className="container mx-auto px-4 mb-20">
         <div className="bg-primary rounded-[2rem] p-12 text-center space-y-6 text-primary-foreground">
           <h2 className="text-4xl font-headline font-bold">Ready to reveal your skin's secret?</h2>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
