@@ -127,21 +127,25 @@ export default function GalleryPage() {
               <div className="space-y-3">
                 <span className="text-sm font-bold tracking-widest uppercase text-muted-foreground block text-center">Before</span>
                 <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg border-2 border-primary/20 bg-muted">
-                  {item.before && (
+                  {item.before ? (
                     <Image src={item.before} alt="Before" fill className="object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-muted flex items-center justify-center text-xs text-muted-foreground">No Image</div>
                   )}
                 </div>
               </div>
               <div className="space-y-3">
                 <span className="text-sm font-bold tracking-widest uppercase text-accent block text-center">After</span>
                 <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg border-2 border-accent/40 bg-muted">
-                  {(upscaledImages[item.id] || item.after) && (
+                  {(upscaledImages[item.id] || item.after) ? (
                     <Image 
-                      src={upscaledImages[item.id] || item.after || ""} 
+                      src={upscaledImages[item.id] || item.after || "https://picsum.photos/seed/after/800/800"} 
                       alt="After" 
                       fill 
                       className={`object-cover transition-opacity duration-500 ${upscalingId === item.id ? 'opacity-50' : 'opacity-100'}`} 
                     />
+                  ) : (
+                    <div className="w-full h-full bg-muted flex items-center justify-center text-xs text-muted-foreground">No Image</div>
                   )}
                   {upscaledImages[item.id] && (
                     <div className="absolute top-2 right-2 bg-accent text-white text-[10px] px-2 py-1 rounded-full font-bold">

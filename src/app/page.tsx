@@ -286,7 +286,7 @@ export default function Home() {
                           </div>
                         </div>
                         <div className="relative order-1 md:order-2 aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-white shadow-lg">
-                          <Image src={t.image?.imageUrl || ""} alt={t.name} fill className="object-cover" />
+                          <Image src={t.image?.imageUrl || "https://picsum.photos/seed/testimonial/600/800"} alt={t.name} fill className="object-cover" />
                         </div>
                       </div>
                     </CarouselItem>
@@ -322,7 +322,7 @@ export default function Home() {
             ].map((p, idx) => (
               <Link key={idx} href={`/blog/${p.slug}`} className="group space-y-4 block">
                 <div className="relative aspect-video rounded-2xl overflow-hidden border-2 border-primary/5">
-                  <Image src={p.image || ""} alt={p.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={p.image || "https://picsum.photos/seed/blog/800/450"} alt={p.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors" />
                 </div>
                 <h4 className="text-xl font-headline font-bold text-foreground group-hover:text-primary transition-colors">{p.title}</h4>

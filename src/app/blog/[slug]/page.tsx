@@ -83,7 +83,7 @@ export default function BlogPostPage() {
           </div>
 
           <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-            <Image src={post.image || ""} alt={post.title} fill className="object-cover" />
+            <Image src={post.image || "https://picsum.photos/seed/post/1200/675"} alt={post.title} fill className="object-cover" />
           </div>
 
           <div className="prose prose-orange max-w-none text-muted-foreground leading-relaxed text-lg space-y-6" dangerouslySetInnerHTML={{ __html: post.content }} />
