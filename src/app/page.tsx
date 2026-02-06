@@ -33,9 +33,7 @@ if (typeof window !== "undefined") {
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
   
-  const heroImage = PlaceHolderImages.find(img => img.id === "hero-clinic");
   const treatmentWomanImage = PlaceHolderImages.find(img => img.id === "about-treatment-woman");
-  const doctorImage = PlaceHolderImages.find(img => img.id === "doctor-veena");
   const whyUsImage = PlaceHolderImages.find(img => img.id === "service-facial");
 
   const testimonials = [
@@ -77,13 +75,6 @@ export default function Home() {
         duration: 0.8,
         stagger: 0.2,
         ease: "power3.out"
-      });
-
-      gsap.from(".hero-image-bg", {
-        scale: 1.1,
-        opacity: 0,
-        duration: 1.5,
-        ease: "power2.out"
       });
 
       // Section Reveals
@@ -132,21 +123,21 @@ export default function Home() {
 
   return (
     <div ref={containerRef} className="flex flex-col gap-0 pb-20 overflow-x-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
-        <div className="absolute inset-0 -z-20 hero-image-bg">
-          {heroImage && (
-            <Image
-              src={heroImage.imageUrl}
-              alt={heroImage.description}
-              fill
-              className="object-cover"
-              priority
-              data-ai-hint={heroImage.imageHint}
-            />
-          )}
-          <div className="absolute inset-0 bg-white/60 md:bg-white/40 backdrop-blur-[2px]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
+      {/* Hero Section with Video Background */}
+      <section className="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
+        <div className="absolute inset-0 -z-20">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src="https://player.vimeo.com/progressive_redirect/playback/724393666/rendition/720p/file.mp4?loc=external&signature=4948a7b3c66f6f96623e1b782987009363359654519958190768e1694f291350" type="video/mp4" />
+          </video>
+          {/* Overlay Layers */}
+          <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
         </div>
 
@@ -269,7 +260,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Carousel - Updated Layout */}
+      {/* Testimonials Carousel */}
       <section className="py-32 bg-secondary/10 overflow-hidden relative">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -376,3 +367,4 @@ export default function Home() {
     </div>
   );
 }
+
