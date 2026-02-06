@@ -1,17 +1,52 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Star, ShieldCheck, Heart, Sparkles, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Star, Sparkles, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-clinic");
   const treatmentWomanImage = PlaceHolderImages.find(img => img.id === "about-treatment-woman");
   const doctorImage = PlaceHolderImages.find(img => img.id === "doctor-veena");
   const whyUsImage = PlaceHolderImages.find(img => img.id === "service-facial");
-  const testimonialImage = PlaceHolderImages.find(img => img.id === "testimonial-1");
+
+  const testimonials = [
+    {
+      quote: "Dr. Veena is the best doctor that exists in Angamaly today. You can very well go to her and trust that she will give you the best solution to all your problems.",
+      name: "Lakshmi Menon",
+      role: "Airhostess",
+      initials: "LM",
+      image: PlaceHolderImages.find(img => img.id === "testimonial-1"),
+      overlayText: "I am really impressed with the results. My skin patches were cleared within a few sessions.",
+      overlayAuthor: "Layan, Doctor"
+    },
+    {
+      quote: "I had severe acne issues for years. Dr. Veena's personalized treatment plan changed my life. I finally have the confidence to step out without makeup.",
+      name: "Rahul Sharma",
+      role: "Marketing Executive",
+      initials: "RS",
+      image: PlaceHolderImages.find(img => img.id === "testimonial-2"),
+      overlayText: "The medical facials here are truly transformative. The best skin care experience I've had.",
+      overlayAuthor: "Anjali, Student"
+    },
+    {
+      quote: "Excellent care and professional service. The technology they use is top-notch and the results are visible from the first session itself. Highly recommended!",
+      name: "Priya Nair",
+      role: "Software Engineer",
+      initials: "PN",
+      image: PlaceHolderImages.find(img => img.id === "testimonial-3"),
+      overlayText: "Very clean clinic and Dr. Veena explains everything so clearly. I felt very safe during my laser therapy.",
+      overlayAuthor: "Karthik, Business Owner"
+    }
+  ];
 
   return (
     <div className="flex flex-col gap-0 pb-20">
@@ -148,74 +183,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section (New Editorial Layout) */}
+      {/* Testimonials Section (Carousel Layout) */}
       <section className="py-24 bg-secondary/10 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <div className="space-y-10">
-              <div className="space-y-4">
-                <p className="text-primary font-bold tracking-tight text-lg">Testimonials</p>
-                <h2 className="text-5xl md:text-7xl font-headline font-bold text-foreground leading-tight">
-                  Stories of our <br />
-                  <span className="italic font-normal text-primary">clients</span>
-                </h2>
-              </div>
-              
-              <div className="relative">
-                 <Quote className="h-16 w-16 text-primary/10 absolute -top-8 -left-8" />
-                 <div className="space-y-8">
-                    <p className="text-2xl md:text-3xl text-foreground/90 leading-relaxed font-body italic">
-                      "Dr. Veena is the best doctor that exists in Angamaly today. You can very well go to her and trust that she will give you the best solution to all your problems."
-                    </p>
-                    <div className="flex items-center gap-5 pt-6 border-t border-primary/10">
-                       <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">LM</div>
-                       <div>
-                          <p className="text-2xl font-bold text-foreground">Lakshmi Menon</p>
-                          <p className="text-sm text-muted-foreground uppercase tracking-[0.2em] font-medium">Airhostess</p>
+          <Carousel className="w-full" opts={{ loop: true }}>
+            <CarouselContent>
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem key={index}>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div className="space-y-10">
+                      <div className="space-y-4">
+                        <p className="text-primary font-bold tracking-tight text-lg">Testimonials</p>
+                        <h2 className="text-5xl md:text-7xl font-headline font-bold text-foreground leading-tight">
+                          Stories of our <br />
+                          <span className="italic font-normal text-primary">clients</span>
+                        </h2>
+                      </div>
+                      
+                      <div className="relative">
+                         <Quote className="h-16 w-16 text-primary/10 absolute -top-8 -left-8" />
+                         <div className="space-y-8">
+                            <p className="text-2xl md:text-3xl text-foreground/90 leading-relaxed font-body italic">
+                              "{testimonial.quote}"
+                            </p>
+                            <div className="flex items-center gap-5 pt-6 border-t border-primary/10">
+                               <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">
+                                 {testimonial.initials}
+                               </div>
+                               <div>
+                                  <p className="text-2xl font-bold text-foreground">{testimonial.name}</p>
+                                  <p className="text-sm text-muted-foreground uppercase tracking-[0.2em] font-medium">{testimonial.role}</p>
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+
+                      <div className="flex items-center gap-6 pt-4">
+                         <div className="flex gap-3">
+                            <CarouselPrevious className="static translate-y-0 h-14 w-14 rounded-full border-primary/20 hover:bg-primary/10 text-primary" />
+                            <CarouselNext className="static translate-y-0 h-14 w-14 rounded-full border-primary/20 hover:bg-primary/10 text-primary" />
+                         </div>
+                         <Link href="/gallery" className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                            View Transformation Gallery <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                         </Link>
+                      </div>
+                    </div>
+
+                    <div className="relative">
+                       <div className="absolute -top-10 -right-10 w-full h-full bg-primary/5 rounded-[5rem] -rotate-3 -z-10" />
+                       <div className="relative aspect-[4/5] rounded-[5rem] overflow-hidden border-[12px] border-white shadow-2xl">
+                          {testimonial.image && (
+                            <Image 
+                              src={testimonial.image.imageUrl} 
+                              alt={testimonial.image.description} 
+                              fill 
+                              className="object-cover"
+                              data-ai-hint={testimonial.image.imageHint}
+                            />
+                          )}
+                          <div className="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md p-6 rounded-3xl border border-primary/10 shadow-lg">
+                             <div className="flex gap-1 text-accent mb-2">
+                                {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
+                             </div>
+                             <p className="text-sm font-medium text-foreground">"{testimonial.overlayText}"</p>
+                             <p className="mt-2 text-xs font-bold text-primary uppercase tracking-wider">— {testimonial.overlayAuthor}</p>
+                          </div>
                        </div>
                     </div>
-                 </div>
-              </div>
-
-              <div className="flex items-center gap-6 pt-4">
-                 <div className="flex gap-3">
-                    <Button variant="outline" size="icon" className="h-14 w-14 rounded-full border-primary/20 hover:bg-primary/10 text-primary">
-                       <ChevronLeft className="h-6 w-6" />
-                    </Button>
-                    <Button variant="outline" size="icon" className="h-14 w-14 rounded-full border-primary/20 hover:bg-primary/10 text-primary">
-                       <ChevronRight className="h-6 w-6" />
-                    </Button>
-                 </div>
-                 <Link href="/gallery" className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-                    View Transformation Gallery <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                 </Link>
-              </div>
-            </div>
-
-            <div className="relative">
-               {/* Decorative Background Element */}
-               <div className="absolute -top-10 -right-10 w-full h-full bg-primary/5 rounded-[5rem] -rotate-3 -z-10" />
-               <div className="relative aspect-[4/5] rounded-[5rem] overflow-hidden border-[12px] border-white shadow-2xl">
-                  {testimonialImage && (
-                    <Image 
-                      src={testimonialImage.imageUrl} 
-                      alt="Happy Patient" 
-                      fill 
-                      className="object-cover"
-                      data-ai-hint={testimonialImage.imageHint}
-                    />
-                  )}
-                  {/* Overlay Info Card */}
-                  <div className="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md p-6 rounded-3xl border border-primary/10 shadow-lg">
-                     <div className="flex gap-1 text-accent mb-2">
-                        {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
-                     </div>
-                     <p className="text-sm font-medium text-foreground">"I am really impressed with the results. My skin patches were cleared within a few sessions. Thank you for the care and honest advice."</p>
-                     <p className="mt-2 text-xs font-bold text-primary uppercase tracking-wider">— Layan, Doctor</p>
                   </div>
-               </div>
-            </div>
-          </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </div>
       </section>
 
@@ -265,7 +304,6 @@ export default function Home() {
       {/* Call to Action */}
       <section className="container mx-auto px-4 mb-24">
         <div className="bg-primary rounded-[3rem] p-16 text-center space-y-8 text-primary-foreground shadow-2xl relative overflow-hidden">
-          {/* Decorative Background Pattern */}
           <div className="absolute inset-0 opacity-5 pointer-events-none">
              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <defs>
