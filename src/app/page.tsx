@@ -226,43 +226,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dr. Veena Introduction Section */}
-      <section className="py-16 md:py-20 bg-white overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal-item">
-            <div className="space-y-6 md:order-1 order-2">
-              <p className="text-primary font-bold tracking-[0.3em] uppercase text-[10px] md:text-xs">Meet Your Specialist</p>
-              <h2 className="text-4xl md:text-6xl font-headline font-bold text-foreground leading-tight">
-                Dr. Veena Gopinath
-              </h2>
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed font-medium">
-                With over 15 years of experience in clinical and cosmetic dermatology, Dr. Veena brings a wealth of expertise and a personalized touch to every patient's journey. Her commitment to scientific excellence and patient comfort has made her one of Angamaly's most trusted skin experts.
-              </p>
-              <div className="pt-4">
-                <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary/5 rounded-xl px-8 py-6 text-lg transition-all hover:translate-x-1">
-                  <Link href="/doctors" className="flex items-center gap-2">
-                    View Full Profile <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div className="relative aspect-square md:aspect-[4/5] rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-4 md:border-8 border-white transform md:rotate-2 md:order-2 order-1">
-              {doctorVeenaImage && (
-                <Image
-                  src={doctorVeenaImage.imageUrl}
-                  alt={doctorVeenaImage.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={doctorVeenaImage.imageHint}
-                />
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Technology Section */}
-      <section className="py-16 md:py-20 bg-white border-t border-primary/5">
+      <section className="py-12 md:py-16 bg-white border-t border-primary/5">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center reveal-item">
              <div className="relative">
@@ -296,8 +261,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Carousel Section - Placed after Technology */}
-      <section className="py-16 md:py-20 bg-secondary/10 overflow-hidden relative">
+      {/* Dr. Veena Introduction Section - Positioned after Technology as requested */}
+      <section className="py-12 md:py-16 bg-white overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal-item">
+            <div className="space-y-6 md:order-1 order-2">
+              <p className="text-primary font-bold tracking-[0.3em] uppercase text-[10px] md:text-xs">Meet Your Specialist</p>
+              <h2 className="text-4xl md:text-6xl font-headline font-bold text-foreground leading-tight">
+                Dr. Veena Gopinath
+              </h2>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed font-medium">
+                With over 15 years of experience in clinical and cosmetic dermatology, Dr. Veena brings a wealth of expertise and a personalized touch to every patient's journey. Her commitment to scientific excellence and patient comfort has made her one of Angamaly's most trusted skin experts.
+              </p>
+              <div className="pt-4">
+                <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary/5 rounded-xl px-8 py-6 text-lg transition-all hover:translate-x-1">
+                  <Link href="/doctors" className="flex items-center gap-2">
+                    View Full Profile <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+            <div className="relative aspect-square md:aspect-[4/5] rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-4 md:border-8 border-white transform md:rotate-2 md:order-2 order-1">
+              {doctorVeenaImage && (
+                <Image
+                  src={doctorVeenaImage.imageUrl}
+                  alt={doctorVeenaImage.description}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={doctorVeenaImage.imageHint}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Carousel Section */}
+      <section className="py-12 md:py-16 bg-secondary/10 overflow-hidden relative">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Fixed Header Column */}
