@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { FloatingSocials } from '@/components/layout/FloatingSocials';
 
 export const metadata: Metadata = {
   title: "Dr. Veena's Skin Clinic | Professional Dermatological Care",
@@ -25,6 +26,7 @@ export default function RootLayout({
         <main className="flex-grow">
           {children}
         </main>
+        <FloatingSocials />
         <Footer />
       </body>
     </html>
