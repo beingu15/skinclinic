@@ -56,6 +56,15 @@ export default function Home() {
       image: PlaceHolderImages.find(img => img.id === "testimonial-2") || PlaceHolderImages.find(img => img.id === "testimonial-1"),
       overlayText: "The medical facials here are truly transformative. The best skin care experience I've had.",
       overlayAuthor: "Anjali, Student"
+    },
+    {
+      quote: "The laser treatments are painless and very effective. I saw visible changes from the first session itself. Highly recommended!",
+      name: "Sandeep Nair",
+      role: "Software Engineer",
+      initials: "SN",
+      image: PlaceHolderImages.find(img => img.id === "testimonial-3") || PlaceHolderImages.find(img => img.id === "testimonial-1"),
+      overlayText: "Professional atmosphere and very hygiene-conscious clinic.",
+      overlayAuthor: "Meera, Designer"
     }
   ];
 
@@ -213,7 +222,6 @@ export default function Home() {
                 />
               )}
             </div>
-            {/* Stamp */}
             <div className="absolute -bottom-16 -right-12 md:-right-24 w-56 h-56 md:w-80 md:h-80 select-none opacity-90 pointer-events-none">
               <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_30s_linear_infinite]">
                 <path id="circlePath1" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" className="fill-none" />
@@ -261,52 +269,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Carousel - Refined Layout */}
+      {/* Testimonials Carousel - Updated Layout */}
       <section className="py-32 bg-secondary/10 overflow-hidden relative">
         <div className="container mx-auto px-4">
-          <Carousel className="w-full" opts={{ loop: true }}>
-            <CarouselContent>
-              {testimonials.map((testimonial, index) => (
-                <CarouselItem key={index}>
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center px-4">
-                    {/* Content Column */}
-                    <div className="space-y-10 order-2 lg:order-1">
-                      <div className="space-y-4">
-                        <p className="text-primary font-bold tracking-[0.3em] text-xs uppercase">Patient Testimonials</p>
-                        <h2 className="text-6xl md:text-8xl font-headline font-bold text-foreground leading-[1] tracking-tight">
-                          Real Skin <br />
-                          <span className="italic font-normal text-primary">Success Stories</span>
-                        </h2>
-                      </div>
-                      
-                      <div className="relative pt-8">
-                         <Quote className="h-24 w-24 text-primary/10 absolute -top-12 -left-8" />
-                         <div className="space-y-10 relative z-10">
-                            <p className="text-2xl md:text-3xl text-foreground leading-relaxed font-body italic font-medium">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Fixed Header Column */}
+            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32 reveal-item">
+              <div className="space-y-4">
+                <p className="text-primary font-bold tracking-[0.3em] text-xs uppercase">Patient Testimonials</p>
+                <h2 className="text-6xl md:text-8xl font-headline font-bold text-foreground leading-[1] tracking-tight">
+                  Real Skin <br />
+                  <span className="italic font-normal text-primary">Success Stories</span>
+                </h2>
+              </div>
+              <p className="text-lg text-muted-foreground max-w-sm font-medium">
+                Hear from our valued patients about their transformative journeys at Dr. Veena's Skin Clinic.
+              </p>
+              <div className="flex items-center gap-4 pt-4">
+                <div className="h-px w-12 bg-primary/20" />
+                <p className="text-xs font-bold text-primary uppercase tracking-widest">Swipe to explore</p>
+              </div>
+            </div>
+
+            {/* Scrollable Carousel Column */}
+            <div className="lg:col-span-8 reveal-item">
+              <Carousel className="w-full" opts={{ loop: true, align: "start" }}>
+                <CarouselContent>
+                  {testimonials.map((testimonial, index) => (
+                    <CarouselItem key={index} className="md:basis-full lg:basis-full">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center bg-white/50 backdrop-blur-sm p-8 md:p-12 rounded-[4rem] border border-white shadow-xl">
+                        {/* Review Content */}
+                        <div className="space-y-8 order-2 md:order-1">
+                          <Quote className="h-12 w-12 text-primary/10" />
+                          <div className="space-y-8">
+                            <p className="text-xl md:text-2xl text-foreground leading-relaxed font-body italic font-medium">
                               "{testimonial.quote}"
                             </p>
-                            <div className="flex items-center gap-6 pt-10 border-t border-primary/20">
-                               <div className="h-16 w-16 md:h-20 md:w-20 rounded-2xl bg-primary flex items-center justify-center text-white font-bold text-2xl md:text-3xl shadow-xl shadow-primary/20 transform rotate-3">
-                                 {testimonial.initials}
-                               </div>
-                               <div>
-                                  <p className="text-2xl md:text-3xl font-bold text-foreground">{testimonial.name}</p>
-                                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-[0.3em]">{testimonial.role}</p>
-                               </div>
+                            <div className="flex items-center gap-5 pt-6 border-t border-primary/10">
+                              <div className="h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-primary flex items-center justify-center text-white font-bold text-xl md:text-2xl shadow-lg shadow-primary/20 transform rotate-3 shrink-0">
+                                {testimonial.initials}
+                              </div>
+                              <div>
+                                <p className="text-xl font-bold text-foreground">{testimonial.name}</p>
+                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">{testimonial.role}</p>
+                              </div>
                             </div>
-                         </div>
-                      </div>
+                          </div>
+                        </div>
 
-                      <div className="flex items-center gap-6 pt-8">
-                         <CarouselPrevious className="static translate-y-0 h-16 w-16 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
-                         <CarouselNext className="static translate-y-0 h-16 w-16 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
-                      </div>
-                    </div>
-
-                    {/* Image Column */}
-                    <div className="relative order-1 lg:order-2 reveal-item">
-                       <div className="absolute -inset-4 md:-inset-8 bg-primary/5 rounded-[4rem] md:rounded-[5rem] -rotate-3 -z-10" />
-                       <div className="relative aspect-[4/5] rounded-[4rem] md:rounded-[5rem] overflow-hidden border-[12px] md:border-[16px] border-white shadow-2xl">
+                        {/* Image Column */}
+                        <div className="relative order-1 md:order-2 aspect-[4/5] rounded-[3rem] overflow-hidden border-8 border-white shadow-lg">
                           {testimonial.image && (
                             <Image 
                               src={testimonial.image.imageUrl} 
@@ -315,20 +327,25 @@ export default function Home() {
                               className="object-cover"
                             />
                           )}
-                          <div className="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-10 bg-white/95 backdrop-blur-xl p-6 md:p-8 rounded-[2.5rem] md:rounded-[3rem] border border-primary/5 shadow-2xl">
-                             <div className="flex gap-1 text-accent mb-4">
-                                {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 md:h-5 md:w-5 fill-current" />)}
+                          <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-xl p-4 md:p-6 rounded-[2rem] border border-primary/5 shadow-xl">
+                             <div className="flex gap-1 text-accent mb-2">
+                                {[1,2,3,4,5].map(i => <Star key={i} className="h-3 w-3 md:h-4 md:w-4 fill-current" />)}
                              </div>
-                             <p className="text-base md:text-lg font-bold text-foreground italic leading-relaxed">"{testimonial.overlayText}"</p>
-                             <p className="mt-4 text-[10px] md:text-xs font-bold text-primary uppercase tracking-[0.2em]">— {testimonial.overlayAuthor}</p>
+                             <p className="text-xs md:text-sm font-bold text-foreground italic leading-relaxed">"{testimonial.overlayText}"</p>
+                             <p className="mt-2 text-[8px] md:text-[10px] font-bold text-primary uppercase tracking-[0.2em]">— {testimonial.overlayAuthor}</p>
                           </div>
-                       </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
+                        </div>
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <div className="flex justify-end gap-4 mt-8">
+                  <CarouselPrevious className="static translate-y-0 h-14 w-14 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
+                  <CarouselNext className="static translate-y-0 h-14 w-14 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
+                </div>
+              </Carousel>
+            </div>
+          </div>
         </div>
       </section>
 
