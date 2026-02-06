@@ -10,13 +10,13 @@
     {
       "id": "about-treatment-woman",
       "description": "Woman with radiant skin",
-      "imageUrl": "https://picsum.photos/seed/woman1/800/1000",
+      "imageUrl": "https://images.unsplash.com/photo-1589221158826-aed6c80c3f15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHJhZGlhbnQlMjBza2luJTIwZmFjZXxlbnwwfHx8fDE3NzAzNTAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman radiant skin face"
     },
     {
       "id": "doctor-veena",
       "description": "Dr. Veena Gopinath profile",
-      "imageUrl": "https://picsum.photos/seed/doc1/800/1000",
+      "imageUrl": "https://images.unsplash.com/photo-1740153204545-ac8320c44a86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcm9mZXNzaW9uYWwlMjBmZW1hbGUlMjBkb2N0b3IlMjBkZXJtYXRvbG9naXN0fGVufDB8fHx8MTc3MDM0MzYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional female doctor dermatologist"
     },
     {
@@ -38,46 +38,22 @@
       "imageHint": "chemical peel treatment"
     },
     {
-      "id": "gallery-acne-before",
-      "description": "Acne before treatment",
-      "imageUrl": "https://images.unsplash.com/photo-1737978697863-5d65495b28ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY25lJTIwc2tpbiUyMGJlZm9yZXxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "acne skin before"
+      "id": "blog-sun-protection",
+      "description": "Sun protection tips",
+      "imageUrl": "https://images.unsplash.com/photo-1521223618406-f751b0c5ed71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdW5zY3JlZW4lMjBza2luJTIwY2FyZXxlbnwwfHx8fDE3NzAzNTAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunscreen skin care"
     },
     {
-      "id": "gallery-acne-after",
-      "description": "Acne after treatment",
-      "imageUrl": "https://images.unsplash.com/photo-1579801874037-f28c38c7edbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGVhciUyMHNraW4lMjBhZnRlcnxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "clear skin after"
+      "id": "blog-hair-loss",
+      "description": "Hair loss solutions",
+      "imageUrl": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoYWlyJTIwdHJlYXRtZW50fGVufDB8fHx8MTc3MDM1MDIxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hair treatment scalp"
     },
     {
-      "id": "gallery-scar-before",
-      "description": "Scar before treatment",
-      "imageUrl": "https://images.unsplash.com/photo-1618382521247-fef16f6c6b18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxza2luJTIwc2NhciUyMGJlZm9yZXxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "skin scar before"
-    },
-    {
-      "id": "gallery-scar-after",
-      "description": "Scar after treatment",
-      "imageUrl": "https://images.unsplash.com/photo-1556820141-cdb99cb5dba2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzbW9vdGglMjBza2luJTIwYWZ0ZXJ8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "smooth skin after"
-    },
-    {
-      "id": "testimonial-1",
-      "description": "Happy patient testimonial",
-      "imageUrl": "https://images.unsplash.com/photo-1565793244233-3d09028aad47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHdvbWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "happy woman portrait"
-    },
-    {
-      "id": "testimonial-2",
-      "description": "Satisfied patient",
-      "imageUrl": "https://picsum.photos/seed/man1/800/1000",
-      "imageHint": "happy man portrait"
-    },
-    {
-      "id": "testimonial-3",
-      "description": "Grateful patient",
-      "imageUrl": "https://picsum.photos/seed/woman2/800/1000",
-      "imageHint": "woman portrait smiling"
+      "id": "blog-acne-adult",
+      "description": "Adult acne treatment",
+      "imageUrl": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY25lJTIwc2tpbiUyMGNhcmV8ZW58MHx8fHwxNzcwMzUwMjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "acne skin care"
     }
   ]
 }

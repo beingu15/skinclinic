@@ -1,3 +1,4 @@
+
 import { Sparkles, Phone, Mail, MapPin, Instagram, Facebook, Twitter } from "lucide-react";
 import Link from "next/link";
 
@@ -30,6 +31,7 @@ export function Footer() {
               <li><Link href="/services" className="hover:text-primary">Our Services</Link></li>
               <li><Link href="/doctors" className="hover:text-primary">Meet Our Doctors</Link></li>
               <li><Link href="/gallery" className="hover:text-primary">Before & After Gallery</Link></li>
+              <li><Link href="/blog" className="hover:text-primary">Skin & Hair Blog</Link></li>
               <li><Link href="/booking" className="hover:text-primary">Book Online</Link></li>
             </ul>
           </div>
@@ -41,7 +43,7 @@ export function Footer() {
               <li>Aesthetic Treatments</li>
               <li>Laser Therapy</li>
               <li>Skin Rejuvenation</li>
-              <li>Acne Treatment</li>
+              <li>Hair Loss (PRP)</li>
             </ul>
           </div>
 
