@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Star, ShieldCheck, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Star, ShieldCheck, Heart, Sparkles, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -11,12 +11,7 @@ export default function Home() {
   const treatmentWomanImage = PlaceHolderImages.find(img => img.id === "about-treatment-woman");
   const doctorImage = PlaceHolderImages.find(img => img.id === "doctor-veena");
   const whyUsImage = PlaceHolderImages.find(img => img.id === "service-facial");
-
-  const quickServices = [
-    { title: "Advanced Facials", icon: <Sparkles className="h-6 w-6" />, desc: "Rejuvenating treatments tailored to your skin type." },
-    { title: "Laser Therapy", icon: <ShieldCheck className="h-6 w-6" />, desc: "Safe and effective laser solutions for hair and scars." },
-    { title: "Acne Solutions", icon: <Heart className="h-6 w-6" />, desc: "Personalized medical protocols for clear, healthy skin." }
-  ];
+  const testimonialImage = PlaceHolderImages.find(img => img.id === "testimonial-1");
 
   return (
     <div className="flex flex-col gap-0 pb-20">
@@ -54,14 +49,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Treatments Intro Section */}
+      {/* More About Us Section */}
       <section className="bg-secondary/20 py-20 overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <div className="space-y-2 mb-10">
             <p className="text-primary font-bold tracking-tight">More About Us</p>
             <h2 className="text-5xl md:text-6xl font-headline font-bold text-foreground leading-tight">
               Dr. Veena's <br />
-              <span className="italic font-normal">treatments</span>
+              <span className="italic font-normal text-primary">treatments</span>
             </h2>
           </div>
 
@@ -98,12 +93,12 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="max-w-5xl mx-auto space-y-16">
             <div className="relative">
               {/* Arched Image Header */}
-              <div className="relative w-full aspect-[16/9] rounded-t-[20rem] overflow-hidden bg-secondary/30">
+              <div className="relative w-full aspect-[21/9] rounded-t-[30rem] overflow-hidden bg-secondary/30">
                 {whyUsImage && (
                   <Image
                     src={whyUsImage.imageUrl}
@@ -114,7 +109,7 @@ export default function Home() {
                   />
                 )}
                 {/* Stamp Overlay */}
-                <div className="absolute top-1/2 right-10 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48">
+                <div className="absolute top-1/2 right-12 -translate-y-1/2 w-32 h-32 md:w-56 md:h-56">
                    <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_30s_linear_infinite] opacity-40">
                     <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary/20" />
                     <path
@@ -132,20 +127,20 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start pt-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
               <div className="space-y-6">
-                <h3 className="text-3xl font-headline font-bold text-foreground">Why Dr. Veena's Skin Clinic</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <h3 className="text-4xl font-headline font-bold text-foreground">Why Dr. Veena's Skin Clinic</h3>
+                <p className="text-xl text-muted-foreground leading-relaxed">
                   We believe that every skin type is unique, and so we offer personalized Skin, Hair and Laser treatments tailored to your individual needs.
                 </p>
               </div>
               <div className="space-y-6">
-                <h3 className="text-3xl font-headline font-bold text-foreground">World-Class Technology</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <h3 className="text-4xl font-headline font-bold text-foreground">World-Class Technology</h3>
+                <p className="text-xl text-muted-foreground leading-relaxed">
                   Where Advanced Skin Science Comes Alive, we invest only in Technologies that are globally trusted, FDA-cleared, and clinically validated.
                 </p>
-                <Link href="/doctors" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all group">
-                  More About Us <ArrowRight className="h-5 w-5" />
+                <Link href="/doctors" className="inline-flex items-center gap-3 text-primary font-bold hover:gap-4 transition-all group text-lg">
+                  More About Us <ArrowRight className="h-6 w-6" />
                 </Link>
               </div>
             </div>
@@ -153,56 +148,71 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section (Requested Design) */}
-      <section className="py-24 bg-secondary/10">
+      {/* Testimonials Section (New Editorial Layout) */}
+      <section className="py-24 bg-secondary/10 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto space-y-12">
-            <div className="space-y-4">
-              <p className="text-primary font-bold tracking-tight">Testimonials</p>
-              <h2 className="text-5xl md:text-6xl font-headline font-bold text-foreground leading-tight">
-                Stories of our <br />
-                <span className="italic font-normal">clients</span>
-              </h2>
-            </div>
-
-            <div className="relative pt-12">
-               {/* Quote Mark Decoration */}
-               <div className="text-primary opacity-10 absolute -top-8 -left-8 select-none pointer-events-none">
-                 <svg width="120" height="120" viewBox="0 0 24 24" fill="currentColor">
-                   <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C20.1216 16 21.017 16.8954 21.017 18V21C21.017 22.1046 20.1216 23 19.017 23H16.017C14.9124 23 14.017 22.1046 14.017 21ZM14.017 21C14.017 21.9215 13.5137 22.7237 12.7663 23.149C11.5369 23.8436 10.017 23.2797 10.017 21.8614V17.017C10.017 14.017 11.017 11.017 14.017 9.017C14.017 9.017 15.017 10.017 14.017 11.017C12.017 12.517 12.017 14.017 12.017 15.017H14.017C15.1216 15.017 16.017 15.9124 16.017 17.017V21H14.017ZM3.017 21L3.017 18C3.017 16.8954 3.91243 16 5.017 16H8.017C9.12157 16 10.017 16.8954 10.017 18V21C10.017 22.1046 9.12157 23 8.017 23H5.017C3.91243 23 3.017 22.1046 3.017 21ZM3.017 21C3.017 21.9215 2.51368 22.7237 1.76632 23.149C0.53691 23.8436 -0.983 23.2797 -0.983 21.8614V17.017C-0.983 14.017 0.017 11.017 3.017 9.017C3.017 9.017 4.017 10.017 3.017 11.017C1.017 12.517 1.017 14.017 1.017 15.017H3.017C4.12157 15.017 5.017 15.9124 5.017 17.017V21H3.017Z" />
-                 </svg>
-               </div>
-
-               <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-                 <div className="space-y-6">
-                    <p className="text-2xl md:text-3xl text-foreground/80 leading-relaxed font-body">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div className="space-y-10">
+              <div className="space-y-4">
+                <p className="text-primary font-bold tracking-tight text-lg">Testimonials</p>
+                <h2 className="text-5xl md:text-7xl font-headline font-bold text-foreground leading-tight">
+                  Stories of our <br />
+                  <span className="italic font-normal text-primary">clients</span>
+                </h2>
+              </div>
+              
+              <div className="relative">
+                 <Quote className="h-16 w-16 text-primary/10 absolute -top-8 -left-8" />
+                 <div className="space-y-8">
+                    <p className="text-2xl md:text-3xl text-foreground/90 leading-relaxed font-body italic">
                       "Dr. Veena is the best doctor that exists in Angamaly today. You can very well go to her and trust that she will give you the best solution to all your problems."
                     </p>
-                    <div className="pt-4 border-t border-primary/10">
-                      <p className="text-xl font-bold text-primary">Lakshmi Menon</p>
-                      <p className="text-sm text-muted-foreground uppercase tracking-wider">Airhostess</p>
+                    <div className="flex items-center gap-5 pt-6 border-t border-primary/10">
+                       <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">LM</div>
+                       <div>
+                          <p className="text-2xl font-bold text-foreground">Lakshmi Menon</p>
+                          <p className="text-sm text-muted-foreground uppercase tracking-[0.2em] font-medium">Airhostess</p>
+                       </div>
                     </div>
                  </div>
+              </div>
 
-                 <div className="space-y-6 hidden md:block">
-                    <p className="text-2xl md:text-3xl text-foreground/80 leading-relaxed font-body">
-                      "I am really impressed with the results. My skin patches were cleared within a few sessions. Thank you for the care and honest advice."
-                    </p>
-                    <div className="pt-4 border-t border-primary/10">
-                      <p className="text-xl font-bold text-primary">Layan</p>
-                      <p className="text-sm text-muted-foreground uppercase tracking-wider">Doctor</p>
-                    </div>
+              <div className="flex items-center gap-6 pt-4">
+                 <div className="flex gap-3">
+                    <Button variant="outline" size="icon" className="h-14 w-14 rounded-full border-primary/20 hover:bg-primary/10 text-primary">
+                       <ChevronLeft className="h-6 w-6" />
+                    </Button>
+                    <Button variant="outline" size="icon" className="h-14 w-14 rounded-full border-primary/20 hover:bg-primary/10 text-primary">
+                       <ChevronRight className="h-6 w-6" />
+                    </Button>
                  </div>
-               </div>
-
-               <div className="pt-16 flex items-center justify-between mt-12">
-                 <div className="flex gap-2">
-                    <div className="h-1 w-16 bg-primary rounded-full" />
-                    <div className="h-1 w-16 bg-primary/10 rounded-full" />
-                 </div>
-                 <Link href="/gallery" className="inline-flex items-center gap-2 text-foreground font-bold hover:text-primary transition-all group">
-                    See More Stories <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                 <Link href="/gallery" className="text-lg font-bold text-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                    View Transformation Gallery <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                  </Link>
+              </div>
+            </div>
+
+            <div className="relative">
+               {/* Decorative Background Element */}
+               <div className="absolute -top-10 -right-10 w-full h-full bg-primary/5 rounded-[5rem] -rotate-3 -z-10" />
+               <div className="relative aspect-[4/5] rounded-[5rem] overflow-hidden border-[12px] border-white shadow-2xl">
+                  {testimonialImage && (
+                    <Image 
+                      src={testimonialImage.imageUrl} 
+                      alt="Happy Patient" 
+                      fill 
+                      className="object-cover"
+                      data-ai-hint={testimonialImage.imageHint}
+                    />
+                  )}
+                  {/* Overlay Info Card */}
+                  <div className="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md p-6 rounded-3xl border border-primary/10 shadow-lg">
+                     <div className="flex gap-1 text-accent mb-2">
+                        {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
+                     </div>
+                     <p className="text-sm font-medium text-foreground">"I am really impressed with the results. My skin patches were cleared within a few sessions. Thank you for the care and honest advice."</p>
+                     <p className="mt-2 text-xs font-bold text-primary uppercase tracking-wider">— Layan, Doctor</p>
+                  </div>
                </div>
             </div>
           </div>
@@ -210,9 +220,9 @@ export default function Home() {
       </section>
 
       {/* About Dr. Veena */}
-      <section className="bg-white py-20">
-        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+      <section className="bg-white py-24">
+        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
             {doctorImage && (
               <Image
                 src={doctorImage.imageUrl}
@@ -222,30 +232,30 @@ export default function Home() {
                 data-ai-hint={doctorImage.imageHint}
               />
             )}
-            <div className="absolute bottom-6 left-6 right-6 bg-white/80 backdrop-blur-md p-6 rounded-2xl">
-              <p className="font-headline font-bold text-2xl text-primary">Dr. Veena Gopinath</p>
-              <p className="text-sm text-muted-foreground">MD, Dermatology & Aesthetic Medicine</p>
+            <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-xl">
+              <p className="font-headline font-bold text-3xl text-primary">Dr. Veena Gopinath</p>
+              <p className="text-lg text-muted-foreground font-medium">MD, Dermatology & Aesthetic Medicine</p>
             </div>
           </div>
-          <div className="space-y-6">
-            <h2 className="text-4xl font-headline font-bold text-primary">Expert Care for Every Skin Story</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+          <div className="space-y-8">
+            <h2 className="text-5xl font-headline font-bold text-primary leading-tight">Expert Care for Every Skin Story</h2>
+            <p className="text-xl text-muted-foreground leading-relaxed">
               Dr. Veena Gopinath is a renowned dermatologist with over 15 years of experience in helping patients achieve healthy, beautiful skin. Her approach blends medical precision with aesthetic artistry.
             </p>
-            <ul className="space-y-4">
+            <ul className="space-y-5">
               {[
                 "Gold Medalist in Dermatology",
                 "Advanced Training in Laser Procedures",
                 "Personalized Patient-Centric Approach",
                 "State-of-the-Art Clinical Facilities"
               ].map((item, idx) => (
-                <li key={idx} className="flex items-center gap-3 text-foreground font-medium">
-                  <CheckCircle2 className="h-5 w-5 text-accent" />
+                <li key={idx} className="flex items-center gap-4 text-xl font-medium text-foreground">
+                  <CheckCircle2 className="h-6 w-6 text-accent" />
                   {item}
                 </li>
               ))}
             </ul>
-            <Button asChild className="mt-4 bg-primary text-primary-foreground font-headline">
+            <Button asChild size="lg" className="mt-4 bg-primary text-primary-foreground font-headline text-lg px-8 py-7 rounded-xl">
               <Link href="/doctors">Read Full Profile</Link>
             </Button>
           </div>
@@ -253,15 +263,26 @@ export default function Home() {
       </section>
 
       {/* Call to Action */}
-      <section className="container mx-auto px-4 mb-20">
-        <div className="bg-primary rounded-[2rem] p-12 text-center space-y-6 text-primary-foreground">
-          <h2 className="text-4xl font-headline font-bold">Ready to reveal your skin's secret?</h2>
-          <p className="text-xl opacity-90 max-w-2xl mx-auto">
+      <section className="container mx-auto px-4 mb-24">
+        <div className="bg-primary rounded-[3rem] p-16 text-center space-y-8 text-primary-foreground shadow-2xl relative overflow-hidden">
+          {/* Decorative Background Pattern */}
+          <div className="absolute inset-0 opacity-5 pointer-events-none">
+             <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                   <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1"/>
+                   </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+             </svg>
+          </div>
+          <h2 className="text-5xl md:text-6xl font-headline font-bold">Ready to reveal your skin's secret?</h2>
+          <p className="text-2xl opacity-90 max-w-3xl mx-auto font-medium">
             Book a consultation today and start your journey towards healthy, radiant skin with Dr. Veena Gopinath.
           </p>
-          <div className="pt-4">
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full px-10 text-lg font-headline">
-              <Link href="/booking">Book Now</Link>
+          <div className="pt-6 relative z-10">
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full px-12 py-8 text-xl font-headline shadow-xl">
+              <Link href="/booking">Book Your Appointment</Link>
             </Button>
           </div>
         </div>
