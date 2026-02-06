@@ -50,7 +50,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-accent shrink-0" />
-                <span>123 Skin Care Lane, Healthcare District, Bangalore, 560001</span>
+                <span>Near KSRTC Bus Stand, Angamaly, Kerala 683572</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-accent shrink-0" />
