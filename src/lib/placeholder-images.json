@@ -7,9 +7,15 @@
       "imageHint": "modern dermatology clinic interior"
     },
     {
+      "id": "about-treatment-woman",
+      "description": "Woman with radiant skin",
+      "imageUrl": "https://images.unsplash.com/photo-1589221158826-aed6c80c3f15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHJhZGlhbnQlMjBza2luJTIwZmFjZXxlbnwwfHx8fDE3NzAzNTAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman radiant skin face"
+    },
+    {
       "id": "doctor-veena",
       "description": "Dr. Veena Gopinath profile",
-      "imageUrl": "https://images.unsplash.com/photo-1601839777132-b3f4e455c369?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwcm9mZXNzaW9uYWwlMjBmZW1hbGUlMjBkb2N0b3IlMjBkZXJtYXRvbG9naXN0fGVufDB8fHx8MTc3MDM0MzYwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1740153204545-ac8320c44a86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcm9mZXNzaW9uYWwlMjBmZW1hbGUlMjBkb2N0b3IlMjBkZXJtYXRvbG9naXN0fGVufDB8fHx8MTc3MDM0MzYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional female doctor dermatologist"
     },
     {
@@ -26,7 +32,7 @@
     },
     {
       "id": "service-peel",
-      "description": "Chemical peel application",
+      "description": "Chemical peel treatment",
       "imageUrl": "https://images.unsplash.com/photo-1672062519629-abe610383152?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVtaWNhbCUyMHBlZWwlMjB0cmVhdG1lbnR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chemical peel treatment"
     },
@@ -59,6 +65,18 @@
       "description": "Happy patient testimonial",
       "imageUrl": "https://images.unsplash.com/photo-1565793244233-3d09028aad47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHdvbWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "happy woman portrait"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Satisfied patient",
+      "imageUrl": "https://images.unsplash.com/photo-1579893708432-caef02b31944?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoYXBweSUyMG1hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MDM1MDIxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "happy man portrait"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Grateful patient",
+      "imageUrl": "https://images.unsplash.com/photo-1590441613122-d8777e0b4445?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHBvcnRyYWl0JTIwc21pbGluZ3xlbnwwfHx8fDE3NzAyNzgwNzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait smiling"
     }
   ]
 }

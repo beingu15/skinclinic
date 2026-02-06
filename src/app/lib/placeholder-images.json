@@ -10,13 +10,13 @@
     {
       "id": "about-treatment-woman",
       "description": "Woman with radiant skin",
-      "imageUrl": "/2.webp",
+      "imageUrl": "https://picsum.photos/seed/woman1/800/1000",
       "imageHint": "woman radiant skin face"
     },
     {
       "id": "doctor-veena",
       "description": "Dr. Veena Gopinath profile",
-      "imageUrl": "/2.webp",
+      "imageUrl": "https://picsum.photos/seed/doc1/800/1000",
       "imageHint": "professional female doctor dermatologist"
     },
     {
@@ -33,8 +33,8 @@
     },
     {
       "id": "service-peel",
-      "description": "Chemical peel application",
-      "imageUrl": "https://images.unsplash.com/photo-1672062519629-abe610383152?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGVtaWNhbCUyMHBlZWwlMjB0cmVhdG1lbnR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Chemical peel treatment",
+      "imageUrl": "https://images.unsplash.com/photo-1672062519629-abe610383152?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVtaWNhbCUyMHBlZWwlMjB0cmVhdG1lbnR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chemical peel treatment"
     },
     {
@@ -70,13 +70,13 @@
     {
       "id": "testimonial-2",
       "description": "Satisfied patient",
-      "imageUrl": "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYXBweSUyMG1hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MDM0MzYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/man1/800/1000",
       "imageHint": "happy man portrait"
     },
     {
       "id": "testimonial-3",
       "description": "Grateful patient",
-      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0JTIwc21pbGluZ3xlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://picsum.photos/seed/woman2/800/1000",
       "imageHint": "woman portrait smiling"
     }
   ]
