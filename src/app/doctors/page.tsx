@@ -53,7 +53,7 @@ export default function DoctorsPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-foreground">Experience</h3>
-                  <p className="text-sm text-muted-foreground">Over 15 years of clinical practice in medical and cosmetic dermatology. Senior consultant at Skin Secret Portal for 8 years.</p>
+                  <p className="text-sm text-muted-foreground">Over 15 years of clinical practice in medical and cosmetic dermatology. Senior consultant at Dr. Veena's Skin Clinic for 8 years.</p>
                 </div>
               </div>
 

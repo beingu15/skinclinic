@@ -28,7 +28,7 @@ export default function BookingPage() {
         </div>
         <h1 className="text-4xl font-headline font-bold text-primary">Booking Confirmed!</h1>
         <p className="text-lg text-muted-foreground max-w-md mx-auto">
-          Thank you for choosing Skin Secret. We have received your request and will call you shortly to confirm the appointment.
+          Thank you for choosing Dr. Veena's Skin Clinic. We have received your request and will call you shortly to confirm the appointment.
         </p>
         <Button asChild variant="outline" className="mt-8 border-primary text-primary hover:bg-primary/10">
           <a href="/">Back to Home</a>

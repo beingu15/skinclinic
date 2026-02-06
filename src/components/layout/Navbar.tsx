@@ -21,7 +21,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2">
           <Sparkles className="h-6 w-6 text-primary" />
           <span className="text-xl font-headline font-bold tracking-tight text-primary">
-            Skin Secret
+            Dr. Veena's Skin Clinic
           </span>
         </Link>
 

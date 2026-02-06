@@ -1,12 +1,11 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Skin Secret Portal | Dr. Veena Gopinath Skin Clinic',
-  description: 'Expert dermatological care by Dr. Veena Gopinath. Discover the secret to healthy, glowing skin.',
+  title: "Dr. Veena's Skin Clinic | Professional Dermatological Care",
+  description: "Expert dermatological care by Dr. Veena Gopinath. Discover the secret to healthy, glowing skin at Dr. Veena's Skin Clinic.",
 };
 
 export default function RootLayout({

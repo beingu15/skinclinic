@@ -10,11 +10,11 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-2">
               <Sparkles className="h-6 w-6 text-primary" />
               <span className="text-xl font-headline font-bold text-primary">
-                Skin Secret
+                Dr. Veena's Skin Clinic
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Dr. Veena Gopinath Skin Clinic provides expert dermatological care and aesthetic treatments to help you reveal your most radiant self.
+              Dr. Veena's Skin Clinic provides expert dermatological care and aesthetic treatments to help you reveal your most radiant self.
             </p>
             <div className="flex gap-4">
               <Instagram className="h-5 w-5 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
@@ -58,14 +58,14 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-accent shrink-0" />
-                <span>contact@skinsecret.co.in</span>
+                <span>contact@veenasclinic.co.in</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t text-center text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Skin Secret Portal. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Dr. Veena's Skin Clinic. All rights reserved.</p>
         </div>
       </div>
     </footer>
