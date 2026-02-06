@@ -1,0 +1,65 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-clinic",
+      "description": "Modern skin clinic interior",
+      "imageUrl": "https://picsum.photos/seed/skin1/1200/600",
+      "imageHint": "modern dermatology clinic interior"
+    },
+    {
+      "id": "doctor-veena",
+      "description": "Dr. Veena Gopinath profile",
+      "imageUrl": "https://picsum.photos/seed/doc1/600/800",
+      "imageHint": "professional female doctor dermatologist"
+    },
+    {
+      "id": "service-facial",
+      "description": "Facial treatment procedure",
+      "imageUrl": "https://picsum.photos/seed/service1/800/600",
+      "imageHint": "facial treatment skin care"
+    },
+    {
+      "id": "service-laser",
+      "description": "Laser therapy session",
+      "imageUrl": "https://picsum.photos/seed/service2/800/600",
+      "imageHint": "laser skin therapy"
+    },
+    {
+      "id": "service-peel",
+      "description": "Chemical peel application",
+      "imageUrl": "https://picsum.photos/seed/service3/800/600",
+      "imageHint": "chemical peel treatment"
+    },
+    {
+      "id": "gallery-acne-before",
+      "description": "Acne before treatment",
+      "imageUrl": "https://picsum.photos/seed/acne1/400/400",
+      "imageHint": "acne skin before"
+    },
+    {
+      "id": "gallery-acne-after",
+      "description": "Acne after treatment",
+      "imageUrl": "https://picsum.photos/seed/acne2/400/400",
+      "imageHint": "clear skin after"
+    },
+    {
+      "id": "gallery-scar-before",
+      "description": "Scar before treatment",
+      "imageUrl": "https://picsum.photos/seed/scar1/400/400",
+      "imageHint": "skin scar before"
+    },
+    {
+      "id": "gallery-scar-after",
+      "description": "Scar after treatment",
+      "imageUrl": "https://picsum.photos/seed/scar2/400/400",
+      "imageHint": "smooth skin after"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Happy patient testimonial",
+      "imageUrl": "https://picsum.photos/seed/patient1/100/100",
+      "imageHint": "happy woman portrait"
+    }
+  ]
+}
