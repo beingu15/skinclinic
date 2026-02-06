@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -16,19 +17,20 @@ export default function GalleryPage() {
       id: "item1",
       title: "Acne Clear Program",
       description: "6 weeks of medical treatment and chemical peels.",
-      before: PlaceHolderImages.find(img => img.id === "gallery-acne-before")?.imageUrl || "",
-      after: PlaceHolderImages.find(img => img.id === "gallery-acne-after")?.imageUrl || ""
+      before: PlaceHolderImages.find(img => img.id === "gallery-acne-before")?.imageUrl || null,
+      after: PlaceHolderImages.find(img => img.id === "gallery-acne-after")?.imageUrl || null
     },
     {
       id: "item2",
       title: "Scar Resurfacing",
       description: "CO2 Laser treatment results after 3 sessions.",
-      before: PlaceHolderImages.find(img => img.id === "gallery-scar-before")?.imageUrl || "",
-      after: PlaceHolderImages.find(img => img.id === "gallery-scar-after")?.imageUrl || ""
+      before: PlaceHolderImages.find(img => img.id === "gallery-scar-before")?.imageUrl || null,
+      after: PlaceHolderImages.find(img => img.id === "gallery-scar-after")?.imageUrl || null
     }
   ];
 
-  const handleUpscale = async (id: string, imageUrl: string) => {
+  const handleUpscale = async (id: string, imageUrl: string | null) => {
+    if (!imageUrl) return;
     try {
       setUpscalingId(id);
       const response = await fetch(imageUrl);
@@ -74,7 +76,7 @@ export default function GalleryPage() {
                 variant="outline" 
                 className="gap-2 font-headline border-primary text-primary hover:bg-primary/10"
                 onClick={() => handleUpscale(item.id, item.after)}
-                disabled={upscalingId === item.id}
+                disabled={upscalingId === item.id || !item.after}
               >
                 {upscalingId === item.id ? (
                   <>
@@ -93,19 +95,23 @@ export default function GalleryPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-3">
                 <span className="text-sm font-bold tracking-widest uppercase text-muted-foreground block text-center">Before</span>
-                <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg border-2 border-primary/20">
-                  <Image src={item.before} alt="Before" fill className="object-cover" />
+                <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg border-2 border-primary/20 bg-muted">
+                  {item.before && (
+                    <Image src={item.before} alt="Before" fill className="object-cover" />
+                  )}
                 </div>
               </div>
               <div className="space-y-3">
                 <span className="text-sm font-bold tracking-widest uppercase text-accent block text-center">After</span>
-                <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg border-2 border-accent/40">
-                  <Image 
-                    src={upscaledImages[item.id] || item.after} 
-                    alt="After" 
-                    fill 
-                    className={`object-cover transition-opacity duration-500 ${upscalingId === item.id ? 'opacity-50' : 'opacity-100'}`} 
-                  />
+                <div className="relative aspect-square rounded-3xl overflow-hidden shadow-lg border-2 border-accent/40 bg-muted">
+                  {(upscaledImages[item.id] || item.after) && (
+                    <Image 
+                      src={upscaledImages[item.id] || item.after || ""} 
+                      alt="After" 
+                      fill 
+                      className={`object-cover transition-opacity duration-500 ${upscalingId === item.id ? 'opacity-50' : 'opacity-100'}`} 
+                    />
+                  )}
                   {upscaledImages[item.id] && (
                     <div className="absolute top-2 right-2 bg-accent text-white text-[10px] px-2 py-1 rounded-full font-bold">
                       AI ENHANCED
