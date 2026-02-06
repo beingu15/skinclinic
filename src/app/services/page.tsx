@@ -1,6 +1,5 @@
-
 import Image from "next/image";
-import { Sparkles, Zap, Droplets, Smile, ShieldAlert } from "lucide-react";
+import { Zap, Droplets, Smile, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -41,7 +40,7 @@ export default function ServicesPage() {
   return (
     <div className="py-20 space-y-16">
       <div className="container mx-auto px-4 text-center space-y-4">
-        <h1 className="text-5xl font-headline font-bold text-primary-foreground">Our Services</h1>
+        <h1 className="text-5xl font-headline font-bold text-primary">Our Services</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
           We offer a comprehensive range of dermatological and aesthetic treatments using cutting-edge technology.
         </p>
@@ -62,7 +61,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <CardHeader className="p-8">
-              <CardTitle className="text-3xl font-headline font-bold text-primary-foreground">{service.title}</CardTitle>
+              <CardTitle className="text-3xl font-headline font-bold text-primary">{service.title}</CardTitle>
               <CardDescription className="text-lg mt-2">{service.description}</CardDescription>
             </CardHeader>
             <CardContent className="p-8 pt-0 flex-grow">

@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { GraduationCap, Award, Stethoscope, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +30,7 @@ export default function DoctorsPage() {
 
           <div className="space-y-8">
             <div className="space-y-4">
-              <h2 className="text-3xl font-headline font-bold text-primary-foreground">Specialist Statement</h2>
+              <h2 className="text-3xl font-headline font-bold text-primary">Specialist Statement</h2>
               <p className="text-lg text-muted-foreground leading-relaxed italic">
                 "Healthy skin is a reflection of overall wellness. My mission is to combine scientific excellence with personalized care to help my patients feel confident and radiant in their own skin."
               </p>
@@ -39,31 +38,31 @@ export default function DoctorsPage() {
 
             <div className="grid grid-cols-1 gap-6">
               <div className="flex items-start gap-4">
-                <div className="bg-primary/20 p-3 rounded-2xl text-accent">
+                <div className="bg-primary/10 p-3 rounded-2xl text-primary">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-primary-foreground">Qualifications</h3>
+                  <h3 className="font-bold text-foreground">Qualifications</h3>
                   <p className="text-sm text-muted-foreground">MD in Dermatology, Venereology, and Leprosy from Prestigious Medical College, Bangalore. MBBS with Distinction.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="bg-primary/20 p-3 rounded-2xl text-accent">
+                <div className="bg-primary/10 p-3 rounded-2xl text-primary">
                   <Stethoscope className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-primary-foreground">Experience</h3>
+                  <h3 className="font-bold text-foreground">Experience</h3>
                   <p className="text-sm text-muted-foreground">Over 15 years of clinical practice in medical and cosmetic dermatology. Senior consultant at Skin Secret Portal for 8 years.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="bg-primary/20 p-3 rounded-2xl text-accent">
+                <div className="bg-primary/10 p-3 rounded-2xl text-primary">
                   <Award className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-primary-foreground">Specializations</h3>
+                  <h3 className="font-bold text-foreground">Specializations</h3>
                   <p className="text-sm text-muted-foreground">Advanced Acne Therapy, Laser Resurfacing, Injectable Aesthetics, and Pediatric Dermatology.</p>
                 </div>
               </div>
@@ -73,7 +72,7 @@ export default function DoctorsPage() {
               <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-headline">
                 <Link href="/booking">Schedule Consultation</Link>
               </Button>
-              <Button variant="outline" size="lg" className="border-accent text-accent">
+              <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/10">
                 <Mail className="mr-2 h-4 w-4" /> Get in Touch
               </Button>
             </div>
@@ -81,7 +80,7 @@ export default function DoctorsPage() {
         </div>
 
         <div className="bg-muted p-12 rounded-[2rem] space-y-8">
-          <h2 className="text-3xl font-headline font-bold text-primary-foreground text-center">Clinical Philosophy</h2>
+          <h2 className="text-3xl font-headline font-bold text-primary text-center">Clinical Philosophy</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
               { title: "Personalized Care", desc: "No two skin types are the same. Every treatment plan is uniquely crafted for you." },
@@ -90,7 +89,7 @@ export default function DoctorsPage() {
             ].map((p, i) => (
               <div key={i} className="text-center space-y-3">
                 <div className="h-2 w-12 bg-accent mx-auto rounded-full" />
-                <h3 className="text-xl font-bold text-primary-foreground">{p.title}</h3>
+                <h3 className="text-xl font-bold text-foreground">{p.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
               </div>
             ))}

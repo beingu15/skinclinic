@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -27,11 +26,11 @@ export default function BookingPage() {
         <div className="h-20 w-20 bg-accent/20 text-accent rounded-full flex items-center justify-center mx-auto mb-8">
           <ChevronRight className="h-10 w-10 rotate-90" />
         </div>
-        <h1 className="text-4xl font-headline font-bold text-primary-foreground">Booking Confirmed!</h1>
+        <h1 className="text-4xl font-headline font-bold text-primary">Booking Confirmed!</h1>
         <p className="text-lg text-muted-foreground max-w-md mx-auto">
           Thank you for choosing Skin Secret. We have received your request and will call you shortly to confirm the appointment.
         </p>
-        <Button asChild variant="outline" className="mt-8">
+        <Button asChild variant="outline" className="mt-8 border-primary text-primary hover:bg-primary/10">
           <a href="/">Back to Home</a>
         </Button>
       </div>
@@ -42,7 +41,7 @@ export default function BookingPage() {
     <div className="py-20">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center space-y-4 mb-12">
-          <h1 className="text-5xl font-headline font-bold text-primary-foreground">Book an Appointment</h1>
+          <h1 className="text-5xl font-headline font-bold text-primary">Book an Appointment</h1>
           <p className="text-lg text-muted-foreground">Take the first step towards your skin transformation today.</p>
         </div>
 
@@ -51,25 +50,25 @@ export default function BookingPage() {
             <form onSubmit={handleSubmit} className="space-y-8 bg-white p-8 rounded-3xl shadow-xl border border-primary/10">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary-foreground flex items-center gap-2">
+                  <label className="text-sm font-bold text-foreground flex items-center gap-2">
                     <User className="h-4 w-4 text-accent" /> Full Name
                   </label>
                   <Input placeholder="John Doe" required className="rounded-xl border-primary/20" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary-foreground flex items-center gap-2">
+                  <label className="text-sm font-bold text-foreground flex items-center gap-2">
                     <Phone className="h-4 w-4 text-accent" /> Phone Number
                   </label>
                   <Input type="tel" placeholder="+91 98765 43210" required className="rounded-xl border-primary/20" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary-foreground flex items-center gap-2">
+                  <label className="text-sm font-bold text-foreground flex items-center gap-2">
                     <Mail className="h-4 w-4 text-accent" /> Email Address
                   </label>
                   <Input type="email" placeholder="john@example.com" required className="rounded-xl border-primary/20" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary-foreground flex items-center gap-2">
+                  <label className="text-sm font-bold text-foreground flex items-center gap-2">
                     Service Required
                   </label>
                   <Select>
@@ -85,7 +84,7 @@ export default function BookingPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary-foreground flex items-center gap-2">
+                  <label className="text-sm font-bold text-foreground flex items-center gap-2">
                     <CalendarIcon className="h-4 w-4 text-accent" /> Preferred Date
                   </label>
                   <Popover>
@@ -112,7 +111,7 @@ export default function BookingPage() {
                   </Popover>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-primary-foreground flex items-center gap-2">
+                  <label className="text-sm font-bold text-foreground flex items-center gap-2">
                     <Clock className="h-4 w-4 text-accent" /> Preferred Time
                   </label>
                   <Select>
@@ -128,18 +127,18 @@ export default function BookingPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-bold text-primary-foreground">Additional Notes</label>
+                <label className="text-sm font-bold text-foreground">Additional Notes</label>
                 <Textarea placeholder="Tell us about your skin concerns..." className="rounded-xl border-primary/20 min-h-[120px]" />
               </div>
-              <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg font-headline py-6 rounded-xl">
+              <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-lg font-headline py-6 rounded-xl">
                 Request Appointment
               </Button>
             </form>
           </div>
 
           <div className="space-y-8">
-            <div className="bg-primary/20 p-8 rounded-3xl space-y-6">
-              <h3 className="text-2xl font-headline font-bold text-primary-foreground">Why Book with Us?</h3>
+            <div className="bg-primary/10 p-8 rounded-3xl space-y-6">
+              <h3 className="text-2xl font-headline font-bold text-primary">Why Book with Us?</h3>
               <ul className="space-y-4">
                 {[
                   "Expert Consultation by Dr. Veena",
@@ -156,7 +155,7 @@ export default function BookingPage() {
             </div>
 
             <div className="bg-secondary/40 p-8 rounded-3xl space-y-4">
-              <h3 className="text-xl font-headline font-bold text-primary-foreground">Need Help?</h3>
+              <h3 className="text-xl font-headline font-bold text-primary">Need Help?</h3>
               <p className="text-sm text-muted-foreground">Call us directly for urgent appointments or specific queries.</p>
               <p className="text-lg font-bold text-accent">+91 98765 43210</p>
             </div>

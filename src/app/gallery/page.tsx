@@ -1,11 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import { Sparkles, Wand2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { upscaleImage } from "@/ai/flows/upscale-before-and-after-images";
 
@@ -33,11 +31,6 @@ export default function GalleryPage() {
   const handleUpscale = async (id: string, imageUrl: string) => {
     try {
       setUpscalingId(id);
-      // In a real app, we'd need to convert the URL to a data URI if it's not already.
-      // For this demo, we'll simulate the AI flow call since we can't easily fetch and convert external URLs on the fly in a pure client component without CORS issues.
-      // But we call the actual server action.
-      
-      // We'll fetch the image and convert to base64 for the AI
       const response = await fetch(imageUrl);
       const blob = await response.blob();
       const reader = new FileReader();
@@ -57,7 +50,7 @@ export default function GalleryPage() {
   return (
     <div className="py-20 space-y-16">
       <div className="container mx-auto px-4 text-center space-y-4">
-        <h1 className="text-5xl font-headline font-bold text-primary-foreground">Transformation Gallery</h1>
+        <h1 className="text-5xl font-headline font-bold text-primary">Transformation Gallery</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
           Real results from our patients. Witness the power of professional skin care.
         </p>
@@ -71,7 +64,7 @@ export default function GalleryPage() {
         {galleryItems.map((item) => (
           <div key={item.id} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl font-headline font-bold text-primary-foreground">{item.title}</h2>
+              <h2 className="text-3xl font-headline font-bold text-primary">{item.title}</h2>
               <p className="text-lg text-muted-foreground">{item.description}</p>
               <div className="flex items-center gap-4 p-4 bg-muted rounded-2xl border-l-4 border-accent">
                 <Sparkles className="h-6 w-6 text-accent" />
@@ -79,7 +72,7 @@ export default function GalleryPage() {
               </div>
               <Button 
                 variant="outline" 
-                className="gap-2 font-headline border-accent text-accent hover:bg-accent hover:text-white"
+                className="gap-2 font-headline border-primary text-primary hover:bg-primary/10"
                 onClick={() => handleUpscale(item.id, item.after)}
                 disabled={upscalingId === item.id}
               >

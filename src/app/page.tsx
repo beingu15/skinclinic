@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Star, ShieldCheck, Heart, Sparkles } from "lucide-react";
@@ -56,12 +55,12 @@ export default function Home() {
       <section className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {quickServices.map((service, idx) => (
-            <Card key={idx} className="border-none bg-primary/20 hover:bg-primary/30 transition-all duration-300 shadow-lg">
+            <Card key={idx} className="border-none bg-primary/10 hover:bg-primary/20 transition-all duration-300 shadow-lg">
               <CardContent className="p-8 space-y-4">
                 <div className="bg-white p-3 rounded-full w-fit text-accent shadow-sm">
                   {service.icon}
                 </div>
-                <h3 className="text-2xl font-headline font-bold text-primary-foreground">{service.title}</h3>
+                <h3 className="text-2xl font-headline font-bold text-primary">{service.title}</h3>
                 <p className="text-muted-foreground">{service.desc}</p>
                 <Link href="/services" className="inline-flex items-center text-accent font-bold group">
                   Learn more <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -86,12 +85,12 @@ export default function Home() {
               />
             )}
             <div className="absolute bottom-6 left-6 right-6 bg-white/80 backdrop-blur-md p-6 rounded-2xl">
-              <p className="font-headline font-bold text-2xl text-primary-foreground">Dr. Veena Gopinath</p>
+              <p className="font-headline font-bold text-2xl text-primary">Dr. Veena Gopinath</p>
               <p className="text-sm text-muted-foreground">MD, Dermatology & Aesthetic Medicine</p>
             </div>
           </div>
           <div className="space-y-6">
-            <h2 className="text-4xl font-headline font-bold text-primary-foreground">Expert Care for Every Skin Story</h2>
+            <h2 className="text-4xl font-headline font-bold text-primary">Expert Care for Every Skin Story</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Dr. Veena Gopinath is a renowned dermatologist with over 15 years of experience in helping patients achieve healthy, beautiful skin. Her approach blends medical precision with aesthetic artistry.
             </p>
@@ -102,7 +101,7 @@ export default function Home() {
                 "Personalized Patient-Centric Approach",
                 "State-of-the-Art Clinical Facilities"
               ].map((item, idx) => (
-                <li key={idx} className="flex items-center gap-3 text-primary-foreground font-medium">
+                <li key={idx} className="flex items-center gap-3 text-foreground font-medium">
                   <CheckCircle2 className="h-5 w-5 text-accent" />
                   {item}
                 </li>
@@ -118,7 +117,7 @@ export default function Home() {
       {/* Testimonials */}
       <section className="container mx-auto px-4">
         <div className="text-center space-y-4 mb-12">
-          <h2 className="text-4xl font-headline font-bold text-primary-foreground">What Our Patients Say</h2>
+          <h2 className="text-4xl font-headline font-bold text-primary">What Our Patients Say</h2>
           <div className="flex justify-center gap-1">
             {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="h-5 w-5 fill-accent text-accent" />)}
           </div>
@@ -148,7 +147,7 @@ export default function Home() {
                   <div className="relative w-12 h-12 rounded-full overflow-hidden">
                     <Image src={t.image} alt={t.author} fill className="object-cover" />
                   </div>
-                  <span className="font-bold text-primary-foreground">{t.author}</span>
+                  <span className="font-bold text-primary">{t.author}</span>
                 </div>
               </CardContent>
             </Card>
@@ -164,7 +163,7 @@ export default function Home() {
             Book a consultation today and start your journey towards healthy, radiant skin with Dr. Veena Gopinath.
           </p>
           <div className="pt-4">
-            <Button asChild size="lg" className="bg-white text-primary-foreground hover:bg-white/90 rounded-full px-10 text-lg font-headline">
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full px-10 text-lg font-headline">
               <Link href="/booking">Book Now</Link>
             </Button>
           </div>

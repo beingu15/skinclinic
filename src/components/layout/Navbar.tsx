@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -20,8 +19,8 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-accent" />
-          <span className="text-xl font-headline font-bold tracking-tight text-primary-foreground">
+          <Sparkles className="h-6 w-6 text-primary" />
+          <span className="text-xl font-headline font-bold tracking-tight text-primary">
             Skin Secret
           </span>
         </Link>
@@ -32,7 +31,7 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium hover:text-accent transition-colors"
+              className="text-sm font-medium hover:text-primary transition-colors text-foreground"
             >
               {link.name}
             </Link>
@@ -43,7 +42,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden p-2" onClick={() => setIsOpen(!isOpen)}>
+        <button className="md:hidden p-2 text-foreground" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
@@ -57,7 +56,7 @@ export function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-lg font-medium py-2 border-b last:border-0"
+                className="text-lg font-medium py-2 border-b last:border-0 text-foreground"
               >
                 {link.name}
               </Link>
