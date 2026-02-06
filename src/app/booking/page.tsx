@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Calendar as CalendarIcon, Clock, User, Phone, Mail, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,10 +11,41 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import gsap from "gsap";
 
 export default function BookingPage() {
+  const containerRef = useRef(null);
   const [date, setDate] = useState<Date>();
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      gsap.from(".booking-header", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out"
+      });
+
+      gsap.from(".booking-form", {
+        x: -50,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        delay: 0.2
+      });
+
+      gsap.from(".booking-sidebar", {
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        delay: 0.4
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,15 +70,15 @@ export default function BookingPage() {
   }
 
   return (
-    <div className="py-20">
+    <div ref={containerRef} className="py-20 overflow-x-hidden">
       <div className="container mx-auto px-4 max-w-4xl">
-        <div className="text-center space-y-4 mb-12">
+        <div className="text-center space-y-4 mb-12 booking-header">
           <h1 className="text-5xl font-headline font-bold text-primary">Book an Appointment</h1>
           <p className="text-lg text-muted-foreground">Take the first step towards your skin transformation today.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 booking-form">
             <form onSubmit={handleSubmit} className="space-y-8 bg-white p-8 rounded-3xl shadow-xl border border-primary/10">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -136,7 +168,7 @@ export default function BookingPage() {
             </form>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-8 booking-sidebar">
             <div className="bg-primary/10 p-8 rounded-3xl space-y-6">
               <h3 className="text-2xl font-headline font-bold text-primary">Why Book with Us?</h3>
               <ul className="space-y-4">

@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Star, Sparkles, Quote } from "lucide-react";
@@ -11,8 +14,14 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
+  const containerRef = useRef(null);
+  
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-clinic");
   const treatmentWomanImage = PlaceHolderImages.find(img => img.id === "about-treatment-woman");
   const doctorImage = PlaceHolderImages.find(img => img.id === "doctor-veena");
@@ -48,8 +57,47 @@ export default function Home() {
     }
   ];
 
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      // Hero Animations
+      gsap.from(".hero-content > *", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power3.out"
+      });
+
+      // Section Reveals
+      const sections = gsap.utils.toArray(".reveal-section");
+      sections.forEach((section: any) => {
+        gsap.from(section, {
+          y: 80,
+          opacity: 0,
+          duration: 1.2,
+          scrollTrigger: {
+            trigger: section,
+            start: "top 85%",
+            toggleActions: "play none none none"
+          }
+        });
+      });
+
+      // Special Floating Animation for Images
+      gsap.to(".floating-img", {
+        y: -20,
+        duration: 2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="flex flex-col gap-0 pb-20">
+    <div ref={containerRef} className="flex flex-col gap-0 pb-20 overflow-x-hidden">
       {/* Hero Section */}
       <section className="relative h-[600px] flex items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -65,7 +113,7 @@ export default function Home() {
           )}
         </div>
         <div className="container mx-auto px-4">
-          <div className="max-w-2xl text-white space-y-6 animate-in slide-in-from-left-10 duration-700">
+          <div className="max-w-2xl text-white space-y-6 hero-content">
             <h1 className="text-5xl md:text-6xl font-headline font-bold leading-tight">
               Reveal Your Skin's <span className="text-accent italic">Inner Secret</span>
             </h1>
@@ -85,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* More About Us Section */}
-      <section className="bg-secondary/20 py-20 overflow-hidden">
+      <section className="bg-secondary/20 py-20 overflow-hidden reveal-section">
         <div className="container mx-auto px-4 text-center">
           <div className="space-y-2 mb-10">
             <p className="text-primary font-bold tracking-tight">More About Us</p>
@@ -96,7 +144,7 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto max-w-lg">
-            <div className="relative aspect-square md:aspect-[4/5] rounded-[10rem] md:rounded-[15rem] overflow-hidden bg-secondary/30 border-[12px] border-white shadow-xl">
+            <div className="relative aspect-square md:aspect-[4/5] rounded-[10rem] md:rounded-[15rem] overflow-hidden bg-secondary/30 border-[12px] border-white shadow-xl floating-img">
               {treatmentWomanImage && (
                 <Image
                   src={treatmentWomanImage.imageUrl}
@@ -128,11 +176,10 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white reveal-section">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto space-y-16">
             <div className="relative">
-              {/* Arched Image Header */}
               <div className="relative w-full aspect-[21/9] rounded-t-[30rem] overflow-hidden bg-secondary/30">
                 {whyUsImage && (
                   <Image
@@ -143,7 +190,6 @@ export default function Home() {
                     data-ai-hint={whyUsImage.imageHint}
                   />
                 )}
-                {/* Stamp Overlay */}
                 <div className="absolute top-1/2 right-12 -translate-y-1/2 w-32 h-32 md:w-56 md:h-56">
                    <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_30s_linear_infinite] opacity-40">
                     <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary/20" />
@@ -183,8 +229,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section (Carousel Layout) */}
-      <section className="py-24 bg-secondary/10 overflow-hidden">
+      {/* Testimonials Section */}
+      <section className="py-24 bg-secondary/10 overflow-hidden reveal-section">
         <div className="container mx-auto px-4">
           <Carousel className="w-full" opts={{ loop: true }}>
             <CarouselContent>
@@ -259,7 +305,7 @@ export default function Home() {
       </section>
 
       {/* About Dr. Veena */}
-      <section className="bg-white py-24">
+      <section className="bg-white py-24 reveal-section">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
             {doctorImage && (
@@ -302,7 +348,7 @@ export default function Home() {
       </section>
 
       {/* Call to Action */}
-      <section className="container mx-auto px-4 mb-24">
+      <section className="container mx-auto px-4 mb-24 reveal-section">
         <div className="bg-primary rounded-[3rem] p-16 text-center space-y-8 text-primary-foreground shadow-2xl relative overflow-hidden">
           <div className="absolute inset-0 opacity-5 pointer-events-none">
              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

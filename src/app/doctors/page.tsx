@@ -1,17 +1,56 @@
+
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { GraduationCap, Award, Stethoscope, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import gsap from "gsap";
 
 export default function DoctorsPage() {
+  const containerRef = useRef(null);
   const doctor = PlaceHolderImages.find(img => img.id === "doctor-veena");
 
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      gsap.from(".doctor-image", {
+        x: -50,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out"
+      });
+
+      gsap.from(".doctor-info > *", {
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.15,
+        ease: "power3.out"
+      });
+
+      gsap.from(".philosophy-card", {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".philosophy-section",
+          start: "top 80%"
+        }
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="py-20">
+    <div ref={containerRef} className="py-20 overflow-x-hidden">
       <div className="container mx-auto px-4 max-w-5xl space-y-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
+          <div className="doctor-image relative aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
             {doctor && (
               <Image 
                 src={doctor.imageUrl} 
@@ -28,7 +67,7 @@ export default function DoctorsPage() {
             </div>
           </div>
 
-          <div className="space-y-8">
+          <div className="doctor-info space-y-8">
             <div className="space-y-4">
               <h2 className="text-3xl font-headline font-bold text-primary">Specialist Statement</h2>
               <p className="text-lg text-muted-foreground leading-relaxed italic">
@@ -79,7 +118,7 @@ export default function DoctorsPage() {
           </div>
         </div>
 
-        <div className="bg-muted p-12 rounded-[2rem] space-y-8">
+        <div className="philosophy-section bg-muted p-12 rounded-[2rem] space-y-8">
           <h2 className="text-3xl font-headline font-bold text-primary text-center">Clinical Philosophy</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
@@ -87,7 +126,7 @@ export default function DoctorsPage() {
               { title: "Evidence Based", desc: "We only use treatments and technologies backed by rigorous scientific research." },
               { title: "Safety First", desc: "Your health and safety are our top priorities in every procedure we perform." }
             ].map((p, i) => (
-              <div key={i} className="text-center space-y-3">
+              <div key={i} className="philosophy-card text-center space-y-3">
                 <div className="h-2 w-12 bg-accent mx-auto rounded-full" />
                 <h3 className="text-xl font-bold text-foreground">{p.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>

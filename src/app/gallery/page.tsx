@@ -1,14 +1,19 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { Sparkles, Wand2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { upscaleImage } from "@/ai/flows/upscale-before-and-after-images";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function GalleryPage() {
+  const containerRef = useRef(null);
   const [upscalingId, setUpscalingId] = useState<string | null>(null);
   const [upscaledImages, setUpscaledImages] = useState<Record<string, string>>({});
 
@@ -28,6 +33,32 @@ export default function GalleryPage() {
       after: PlaceHolderImages.find(img => img.id === "gallery-scar-after")?.imageUrl || null
     }
   ];
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      gsap.from(".gallery-header", {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
+      });
+
+      const items = gsap.utils.toArray(".gallery-item");
+      items.forEach((item: any) => {
+        gsap.from(item, {
+          y: 60,
+          opacity: 0,
+          duration: 1,
+          scrollTrigger: {
+            trigger: item,
+            start: "top 85%"
+          }
+        });
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleUpscale = async (id: string, imageUrl: string | null) => {
     if (!imageUrl) return;
@@ -50,8 +81,8 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="py-20 space-y-16">
-      <div className="container mx-auto px-4 text-center space-y-4">
+    <div ref={containerRef} className="py-20 space-y-16 overflow-x-hidden">
+      <div className="container mx-auto px-4 text-center space-y-4 gallery-header">
         <h1 className="text-5xl font-headline font-bold text-primary">Transformation Gallery</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
           Real results from our patients. Witness the power of professional skin care.
@@ -64,7 +95,7 @@ export default function GalleryPage() {
 
       <div className="container mx-auto px-4 space-y-20">
         {galleryItems.map((item) => (
-          <div key={item.id} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div key={item.id} className="gallery-item grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2 className="text-3xl font-headline font-bold text-primary">{item.title}</h2>
               <p className="text-lg text-muted-foreground">{item.description}</p>

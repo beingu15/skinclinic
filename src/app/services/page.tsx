@@ -1,11 +1,21 @@
+
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Zap, Droplets, Smile, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function ServicesPage() {
+  const containerRef = useRef(null);
+
   const services = [
     {
       title: "Medical Dermatology",
@@ -37,18 +47,43 @@ export default function ServicesPage() {
     }
   ];
 
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      gsap.from(".service-header", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out"
+      });
+
+      gsap.from(".service-card", {
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".service-grid",
+          start: "top 80%"
+        }
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="py-20 space-y-16">
-      <div className="container mx-auto px-4 text-center space-y-4">
+    <div ref={containerRef} className="py-20 space-y-16 overflow-x-hidden">
+      <div className="container mx-auto px-4 text-center space-y-4 service-header">
         <h1 className="text-5xl font-headline font-bold text-primary">Our Services</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
           We offer a comprehensive range of dermatological and aesthetic treatments using cutting-edge technology.
         </p>
       </div>
 
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 service-grid">
         {services.map((service, idx) => (
-          <Card key={idx} className="overflow-hidden border-none shadow-xl hover:shadow-2xl transition-shadow flex flex-col">
+          <Card key={idx} className="service-card overflow-hidden border-none shadow-xl hover:shadow-2xl transition-shadow flex flex-col">
             <div className="relative h-64 w-full">
               <Image 
                 src={service.image || "https://picsum.photos/seed/default/800/600"} 
