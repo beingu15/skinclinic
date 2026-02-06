@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Star, ShieldCheck, Heart, Sparkles } from "lucide-react";
@@ -7,6 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-clinic");
+  const treatmentWomanImage = PlaceHolderImages.find(img => img.id === "about-treatment-woman");
   const doctorImage = PlaceHolderImages.find(img => img.id === "doctor-veena");
 
   const quickServices = [
@@ -16,7 +18,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="flex flex-col gap-20 pb-20">
+    <div className="flex flex-col gap-0 pb-20">
       {/* Hero Section */}
       <section className="relative h-[600px] flex items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -51,8 +53,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* New "More About Us" Section based on image */}
+      <section className="bg-[#fdfcf0]/50 py-20 overflow-hidden">
+        <div className="container mx-auto px-4 text-center">
+          <div className="space-y-2 mb-10">
+            <p className="text-primary font-medium tracking-tight">More About Us</p>
+            <h2 className="text-5xl md:text-6xl font-headline font-bold text-foreground leading-tight">
+              Dr. Veena's <br />
+              <span className="italic font-normal">treatments</span>
+            </h2>
+          </div>
+
+          <div className="relative mx-auto max-w-lg">
+            <div className="relative aspect-square md:aspect-[4/5] rounded-[10rem] md:rounded-[15rem] overflow-hidden bg-secondary/30 border-[12px] border-white shadow-xl">
+              {treatmentWomanImage && (
+                <Image
+                  src={treatmentWomanImage.imageUrl}
+                  alt={treatmentWomanImage.description}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={treatmentWomanImage.imageHint}
+                />
+              )}
+            </div>
+
+            {/* Skin Secret Stamp Overlay */}
+            <div className="absolute -bottom-6 -right-6 md:-right-12 w-40 h-40 md:w-56 md:h-56 select-none opacity-90">
+              <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_20s_linear_infinite]">
+                <path
+                  id="circlePath"
+                  d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"
+                  className="fill-none"
+                />
+                <text className="text-[16px] font-bold fill-primary tracking-[0.2em] uppercase">
+                  <textPath href="#circlePath" startOffset="0%">
+                    * Skin Secret * Skin Secret * Skin Secret * Skin Secret
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Trust & Features */}
-      <section className="container mx-auto px-4">
+      <section className="container mx-auto px-4 py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {quickServices.map((service, idx) => (
             <Card key={idx} className="border-none bg-primary/10 hover:bg-primary/20 transition-all duration-300 shadow-lg">
@@ -71,7 +116,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Dr. Veena */}
+      {/* About Dr. Veena (Original section preserved) */}
       <section className="bg-secondary/30 py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
@@ -115,7 +160,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="container mx-auto px-4">
+      <section className="container mx-auto px-4 py-20">
         <div className="text-center space-y-4 mb-12">
           <h2 className="text-4xl font-headline font-bold text-primary">What Our Patients Say</h2>
           <div className="flex justify-center gap-1">

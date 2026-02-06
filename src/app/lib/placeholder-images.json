@@ -8,57 +8,63 @@
       "imageHint": "modern dermatology clinic interior"
     },
     {
+      "id": "about-treatment-woman",
+      "description": "Woman with radiant skin",
+      "imageUrl": "https://picsum.photos/seed/treatment-woman/800/800",
+      "imageHint": "woman radiant skin face"
+    },
+    {
       "id": "doctor-veena",
       "description": "Dr. Veena Gopinath profile",
-      "imageUrl": "https://picsum.photos/seed/doc1/600/800",
+      "imageUrl": "https://images.unsplash.com/photo-1601839777132-b3f4e455c369?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwcm9mZXNzaW9uYWwlMjBmZW1hbGUlMjBkb2N0b3IlMjBkZXJtYXRvbG9naXN0fGVufDB8fHx8MTc3MDM0MzYwMXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional female doctor dermatologist"
     },
     {
       "id": "service-facial",
       "description": "Facial treatment procedure",
-      "imageUrl": "https://picsum.photos/seed/service1/800/600",
+      "imageUrl": "https://images.unsplash.com/photo-1761718209708-9ab9ba1c7252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYWNpYWwlMjB0cmVhdG1lbnQlMjBza2luJTIwY2FyZXxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "facial treatment skin care"
     },
     {
       "id": "service-laser",
       "description": "Laser therapy session",
-      "imageUrl": "https://picsum.photos/seed/service2/800/600",
+      "imageUrl": "https://images.unsplash.com/photo-1728949202468-c37fdbd76856?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsYXNlciUyMHNraW4lMjB0aGVyYXB5fGVufDB8fHx8MTc3MDM0MzYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "laser skin therapy"
     },
     {
       "id": "service-peel",
       "description": "Chemical peel application",
-      "imageUrl": "https://picsum.photos/seed/service3/800/600",
+      "imageUrl": "https://images.unsplash.com/photo-1672062519629-abe610383152?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVtaWNhbCUyMHBlZWwlMjB0cmVhdG1lbnR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chemical peel treatment"
     },
     {
       "id": "gallery-acne-before",
       "description": "Acne before treatment",
-      "imageUrl": "https://picsum.photos/seed/acne1/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1737978697863-5d65495b28ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY25lJTIwc2tpbiUyMGJlZm9yZXxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "acne skin before"
     },
     {
       "id": "gallery-acne-after",
       "description": "Acne after treatment",
-      "imageUrl": "https://picsum.photos/seed/acne2/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1579801874037-f28c38c7edbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjbGVhciUyMHNraW4lMjBhZnRlcnxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "clear skin after"
     },
     {
       "id": "gallery-scar-before",
       "description": "Scar before treatment",
-      "imageUrl": "https://picsum.photos/seed/scar1/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1618382521247-fef16f6c6b18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxza2luJTIwc2NhciUyMGJlZm9yZXxlbnwwfHx8fDE3NzAzNDM2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "skin scar before"
     },
     {
       "id": "gallery-scar-after",
       "description": "Scar after treatment",
-      "imageUrl": "https://picsum.photos/seed/scar2/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1556820141-cdb99cb5dba2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzbW9vdGglMjBza2luJTIwYWZ0ZXJ8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "smooth skin after"
     },
     {
       "id": "testimonial-1",
       "description": "Happy patient testimonial",
-      "imageUrl": "https://picsum.photos/seed/patient1/100/100",
+      "imageUrl": "https://images.unsplash.com/photo-1565793244233-3d09028aad47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHdvbWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwMzQzNjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "happy woman portrait"
     }
   ]
