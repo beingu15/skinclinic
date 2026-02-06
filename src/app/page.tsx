@@ -81,12 +81,12 @@ export default function Home() {
       const revealElements = gsap.utils.toArray(".reveal-item");
       revealElements.forEach((el: any) => {
         gsap.from(el, {
-          y: 60,
+          y: 40,
           opacity: 0,
           duration: 1,
           scrollTrigger: {
             trigger: el,
-            start: "top 85%",
+            start: "top 90%",
             toggleActions: "play none none none"
           }
         });
@@ -122,9 +122,9 @@ export default function Home() {
   }, []);
 
   return (
-    <div ref={containerRef} className="flex flex-col gap-0 pb-20 overflow-x-hidden">
+    <div ref={containerRef} className="flex flex-col gap-0 pb-12 overflow-x-hidden">
       {/* Hero Section with Video Background */}
-      <section className="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
+      <section className="relative min-h-[90vh] flex items-center pt-16 overflow-hidden">
         <div className="absolute inset-0 -z-20">
           <video
             autoPlay
@@ -137,28 +137,28 @@ export default function Home() {
           </video>
           {/* Overlay Layers */}
           <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/50 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
         </div>
 
         <div className="container mx-auto px-4 z-10">
-          <div className="max-w-3xl hero-text space-y-8 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary/10 rounded-full text-primary font-bold text-sm border border-primary/20 shadow-sm backdrop-blur-md">
+          <div className="max-w-3xl hero-text space-y-6 text-center md:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary font-bold text-xs md:text-sm border border-primary/20 shadow-sm backdrop-blur-md">
               <Sparkles className="h-4 w-4" />
               Advanced Dermatological Care in Angamaly
             </div>
-            <h1 className="text-5xl md:text-8xl font-headline font-bold text-foreground leading-[1.05] tracking-tight">
+            <h1 className="text-4xl md:text-7xl lg:text-8xl font-headline font-bold text-foreground leading-[1.05] tracking-tight">
               Reveal Your Skin's <br />
               <span className="text-primary italic">Inner Secret</span>
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-xl mx-auto md:mx-0 leading-relaxed font-medium">
+            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0 leading-relaxed font-medium">
               Experience world-class dermatological care by Dr. Veena Gopinath. We combine advanced science with a gentle touch to bring out your natural glow.
             </p>
-            <div className="flex flex-col sm:flex-row gap-5 justify-center md:justify-start pt-6">
-              <Button asChild size="lg" className="bg-primary text-primary-foreground font-headline hover:bg-primary/90 text-xl px-10 py-8 rounded-2xl shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-1">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+              <Button asChild size="lg" className="bg-primary text-primary-foreground font-headline hover:bg-primary/90 text-lg px-8 py-6 rounded-2xl shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-1">
                 <Link href="/booking">Book Your Session</Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="bg-white/80 backdrop-blur-sm border-primary/30 text-primary hover:bg-primary/5 text-xl px-10 py-8 rounded-2xl transition-all">
+              <Button asChild variant="outline" size="lg" className="bg-white/80 backdrop-blur-sm border-primary/30 text-primary hover:bg-primary/5 text-lg px-8 py-6 rounded-2xl transition-all">
                 <Link href="/services">Our Treatments</Link>
               </Button>
             </div>
@@ -167,23 +167,23 @@ export default function Home() {
       </section>
 
       {/* Quick Stats */}
-      <section className="py-20 bg-white border-y border-primary/5">
+      <section className="py-16 bg-white border-y border-primary/5">
          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
                {[
                   { label: "Years Experience", value: 15, suffix: "+", icon: <Award className="h-6 w-6" /> },
                   { label: "Treatments Done", value: 50, suffix: "k+", icon: <Zap className="h-6 w-6" /> },
                   { label: "Patient Satisfaction", value: 99, suffix: "%", icon: <Heart className="h-6 w-6" /> },
                   { label: "Expert Awards", value: 10, suffix: "+", icon: <Star className="h-6 w-6" /> }
                ].map((stat, i) => (
-                  <div key={i} className="text-center space-y-3 reveal-item group">
-                     <div className="h-14 w-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-4 transition-transform group-hover:rotate-12 group-hover:scale-110">
+                  <div key={i} className="text-center space-y-2 reveal-item group">
+                     <div className="h-12 w-12 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-2 transition-transform group-hover:rotate-12 group-hover:scale-110">
                         {stat.icon}
                      </div>
-                     <p className="text-5xl font-headline font-bold text-primary">
+                     <p className="text-4xl md:text-5xl font-headline font-bold text-primary">
                         <span className="stat-number">{stat.value}</span>{stat.suffix}
                      </p>
-                     <p className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</p>
+                     <p className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</p>
                   </div>
                ))}
             </div>
@@ -191,18 +191,18 @@ export default function Home() {
       </section>
 
       {/* Editorial Section - More About Us */}
-      <section className="bg-secondary/20 py-32 overflow-hidden relative">
-        <div className="container mx-auto px-4 text-center space-y-12 relative z-10">
+      <section className="bg-secondary/20 py-20 md:py-24 overflow-hidden relative">
+        <div className="container mx-auto px-4 text-center space-y-10 relative z-10">
           <div className="space-y-4 reveal-item">
-            <p className="text-primary font-bold tracking-[0.3em] uppercase text-xs">A New Approach</p>
-            <h2 className="text-6xl md:text-8xl font-headline font-bold text-foreground leading-tight">
+            <p className="text-primary font-bold tracking-[0.3em] uppercase text-[10px] md:text-xs">A New Approach</p>
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-headline font-bold text-foreground leading-tight">
               Personalized <br />
               <span className="italic font-normal text-primary underline decoration-primary/20 underline-offset-8">skincare</span>
             </h2>
           </div>
 
-          <div className="relative mx-auto max-w-lg reveal-item pt-10">
-            <div className="relative aspect-square md:aspect-[4/5] rounded-[12rem] md:rounded-[18rem] overflow-hidden bg-white border-[16px] border-white shadow-2xl shadow-primary/10 floating-img">
+          <div className="relative mx-auto max-w-xs md:max-w-lg reveal-item pt-6">
+            <div className="relative aspect-square md:aspect-[4/5] rounded-[8rem] md:rounded-[18rem] overflow-hidden bg-white border-[12px] md:border-[16px] border-white shadow-2xl shadow-primary/10 floating-img">
               {treatmentWomanImage && (
                 <Image
                   src={treatmentWomanImage.imageUrl}
@@ -213,10 +213,10 @@ export default function Home() {
                 />
               )}
             </div>
-            <div className="absolute -bottom-16 -right-12 md:-right-24 w-56 h-56 md:w-80 md:h-80 select-none opacity-90 pointer-events-none">
+            <div className="absolute -bottom-10 -right-8 md:-right-24 w-40 h-40 md:w-80 md:h-80 select-none opacity-90 pointer-events-none">
               <svg viewBox="0 0 200 200" className="w-full h-full animate-[spin_30s_linear_infinite]">
                 <path id="circlePath1" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" className="fill-none" />
-                <text className="text-[14px] font-bold fill-primary tracking-[0.25em] uppercase">
+                <text className="text-[12px] md:text-[14px] font-bold fill-primary tracking-[0.25em] uppercase">
                   <textPath href="#circlePath1" startOffset="0%">* Skin clinic * Skin clinic * Skin clinic * Skin clinic</textPath>
                 </text>
               </svg>
@@ -226,12 +226,12 @@ export default function Home() {
       </section>
 
       {/* Technology Section */}
-      <section className="py-32 bg-white">
+      <section className="py-20 md:py-24 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center reveal-item">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center reveal-item">
              <div className="relative">
-                <div className="absolute -inset-6 bg-primary/10 rounded-[4rem] rotate-3 -z-10" />
-                <div className="relative w-full aspect-video md:aspect-[3/2] rounded-[4rem] overflow-hidden bg-secondary/30 shadow-2xl border-8 border-white">
+                <div className="absolute -inset-4 bg-primary/10 rounded-[3rem] rotate-3 -z-10" />
+                <div className="relative w-full aspect-video md:aspect-[3/2] rounded-[3rem] md:rounded-[4rem] overflow-hidden bg-secondary/30 shadow-2xl border-4 md:border-8 border-white">
                   {whyUsImage && (
                     <Image
                       src={whyUsImage.imageUrl}
@@ -243,15 +243,15 @@ export default function Home() {
                   )}
                 </div>
              </div>
-             <div className="space-y-8">
-                <h3 className="text-5xl font-headline font-bold text-foreground">World-Class Technology</h3>
-                <p className="text-xl text-muted-foreground leading-relaxed font-medium">
+             <div className="space-y-6 md:space-y-8">
+                <h3 className="text-3xl md:text-5xl font-headline font-bold text-foreground">World-Class Technology</h3>
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed font-medium">
                   We invest only in technologies that are globally trusted, FDA-cleared, and clinically validated. Our clinic is equipped with state-of-the-art laser and skin assessment systems.
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 pt-2">
                    {["FDA Approved", "Gold Standard Lasers", "Minimal Downtime", "Evidence Based"].map((item, i) => (
-                      <li key={i} className="flex items-center gap-3 font-bold text-foreground text-lg">
-                         <CheckCircle2 className="h-6 w-6 text-primary" /> {item}
+                      <li key={i} className="flex items-center gap-2 md:gap-3 font-bold text-foreground text-base md:text-lg">
+                         <CheckCircle2 className="h-5 w-5 md:h-6 md:w-6 text-primary" /> {item}
                       </li>
                    ))}
                 </ul>
@@ -261,24 +261,24 @@ export default function Home() {
       </section>
 
       {/* Testimonials Carousel */}
-      <section className="py-32 bg-secondary/10 overflow-hidden relative">
+      <section className="py-20 md:py-24 bg-secondary/10 overflow-hidden relative">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Fixed Header Column */}
-            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32 reveal-item">
-              <div className="space-y-4">
-                <p className="text-primary font-bold tracking-[0.3em] text-xs uppercase">Patient Testimonials</p>
-                <h2 className="text-6xl md:text-8xl font-headline font-bold text-foreground leading-[1] tracking-tight">
+            <div className="lg:col-span-4 space-y-4 md:space-y-6 lg:sticky lg:top-32 reveal-item">
+              <div className="space-y-2 md:space-y-4">
+                <p className="text-primary font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase">Patient Testimonials</p>
+                <h2 className="text-4xl md:text-6xl lg:text-8xl font-headline font-bold text-foreground leading-[1] tracking-tight">
                   Real Skin <br />
                   <span className="italic font-normal text-primary">Success Stories</span>
                 </h2>
               </div>
-              <p className="text-lg text-muted-foreground max-w-sm font-medium">
+              <p className="text-base md:text-lg text-muted-foreground max-w-sm font-medium">
                 Hear from our valued patients about their transformative journeys at Dr. Veena's Skin Clinic.
               </p>
-              <div className="flex items-center gap-4 pt-4">
-                <div className="h-px w-12 bg-primary/20" />
-                <p className="text-xs font-bold text-primary uppercase tracking-widest">Swipe to explore</p>
+              <div className="flex items-center gap-4 pt-2">
+                <div className="h-px w-8 md:w-12 bg-primary/20" />
+                <p className="text-[10px] md:text-xs font-bold text-primary uppercase tracking-widest">Swipe to explore</p>
               </div>
             </div>
 
@@ -288,28 +288,28 @@ export default function Home() {
                 <CarouselContent>
                   {testimonials.map((testimonial, index) => (
                     <CarouselItem key={index} className="md:basis-full lg:basis-full">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center bg-white/50 backdrop-blur-sm p-8 md:p-12 rounded-[4rem] border border-white shadow-xl">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center bg-white/50 backdrop-blur-sm p-6 md:p-12 rounded-[2.5rem] md:rounded-[4rem] border border-white shadow-xl">
                         {/* Review Content */}
-                        <div className="space-y-8 order-2 md:order-1">
-                          <Quote className="h-12 w-12 text-primary/10" />
-                          <div className="space-y-8">
-                            <p className="text-xl md:text-2xl text-foreground leading-relaxed font-body italic font-medium">
+                        <div className="space-y-6 md:space-y-8 order-2 md:order-1">
+                          <Quote className="h-10 w-10 md:h-12 md:w-12 text-primary/10" />
+                          <div className="space-y-6">
+                            <p className="text-lg md:text-2xl text-foreground leading-relaxed font-body italic font-medium">
                               "{testimonial.quote}"
                             </p>
-                            <div className="flex items-center gap-5 pt-6 border-t border-primary/10">
-                              <div className="h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-primary flex items-center justify-center text-white font-bold text-xl md:text-2xl shadow-lg shadow-primary/20 transform rotate-3 shrink-0">
+                            <div className="flex items-center gap-4 md:gap-5 pt-4 md:pt-6 border-t border-primary/10">
+                              <div className="h-10 w-10 md:h-14 md:w-14 rounded-xl md:rounded-2xl bg-primary flex items-center justify-center text-white font-bold text-lg md:text-2xl shadow-lg shadow-primary/20 transform rotate-3 shrink-0">
                                 {testimonial.initials}
                               </div>
                               <div>
-                                <p className="text-xl font-bold text-foreground">{testimonial.name}</p>
-                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">{testimonial.role}</p>
+                                <p className="text-lg md:text-xl font-bold text-foreground">{testimonial.name}</p>
+                                <p className="text-[8px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">{testimonial.role}</p>
                               </div>
                             </div>
                           </div>
                         </div>
 
                         {/* Image Column */}
-                        <div className="relative order-1 md:order-2 aspect-[4/5] rounded-[3rem] overflow-hidden border-8 border-white shadow-lg">
+                        <div className="relative order-1 md:order-2 aspect-[4/5] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-4 md:border-8 border-white shadow-lg">
                           {testimonial.image && (
                             <Image 
                               src={testimonial.image.imageUrl} 
@@ -318,21 +318,21 @@ export default function Home() {
                               className="object-cover"
                             />
                           )}
-                          <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-xl p-4 md:p-6 rounded-[2rem] border border-primary/5 shadow-xl">
-                             <div className="flex gap-1 text-accent mb-2">
+                          <div className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4 bg-white/95 backdrop-blur-xl p-3 md:p-6 rounded-[1.5rem] md:rounded-[2rem] border border-primary/5 shadow-xl">
+                             <div className="flex gap-0.5 text-accent mb-1 md:mb-2">
                                 {[1,2,3,4,5].map(i => <Star key={i} className="h-3 w-3 md:h-4 md:w-4 fill-current" />)}
                              </div>
-                             <p className="text-xs md:text-sm font-bold text-foreground italic leading-relaxed">"{testimonial.overlayText}"</p>
-                             <p className="mt-2 text-[8px] md:text-[10px] font-bold text-primary uppercase tracking-[0.2em]">— {testimonial.overlayAuthor}</p>
+                             <p className="text-[10px] md:text-sm font-bold text-foreground italic leading-relaxed">"{testimonial.overlayText}"</p>
+                             <p className="mt-1 md:mt-2 text-[7px] md:text-[10px] font-bold text-primary uppercase tracking-[0.2em]">— {testimonial.overlayAuthor}</p>
                           </div>
                         </div>
                       </div>
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <div className="flex justify-end gap-4 mt-8">
-                  <CarouselPrevious className="static translate-y-0 h-14 w-14 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
-                  <CarouselNext className="static translate-y-0 h-14 w-14 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
+                <div className="flex justify-end gap-3 md:gap-4 mt-6 md:mt-8">
+                  <CarouselPrevious className="static translate-y-0 h-10 w-10 md:h-14 md:w-14 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
+                  <CarouselNext className="static translate-y-0 h-10 w-10 md:h-14 md:w-14 rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all" />
                 </div>
               </Carousel>
             </div>
@@ -341,8 +341,8 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="container mx-auto px-4 my-32 reveal-item">
-        <div className="bg-primary rounded-[2.5rem] md:rounded-[5rem] p-8 md:p-24 text-center space-y-10 text-primary-foreground shadow-3xl relative overflow-hidden group">
+      <section className="container mx-auto px-4 my-16 md:my-20 reveal-item">
+        <div className="bg-primary rounded-[2rem] md:rounded-[5rem] p-8 md:p-20 text-center space-y-8 text-primary-foreground shadow-3xl relative overflow-hidden group">
           {/* Decorative background elements */}
           <div className="absolute inset-0 opacity-10 pointer-events-none">
              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -350,21 +350,21 @@ export default function Home() {
                 <rect width="100%" height="100%" fill="url(#grid)" />
              </svg>
           </div>
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700" />
-          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-accent/20 rounded-full blur-3xl group-hover:bg-accent/30 transition-all duration-700" />
+          <div className="absolute -top-16 -left-16 w-48 h-48 md:w-64 md:h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700" />
+          <div className="absolute -bottom-16 -right-16 w-48 h-48 md:w-64 md:h-64 bg-accent/20 rounded-full blur-3xl group-hover:bg-accent/30 transition-all duration-700" />
 
-          <div className="relative z-10 space-y-8">
-            <h2 className="text-4xl md:text-7xl lg:text-8xl font-headline font-bold leading-[1.1] tracking-tighter">
+          <div className="relative z-10 space-y-6">
+            <h2 className="text-3xl md:text-6xl lg:text-8xl font-headline font-bold leading-[1.1] tracking-tighter">
               Ready to reveal your <br className="hidden md:block" /> <span className="italic">skin's secret?</span>
             </h2>
-            <p className="text-lg md:text-2xl opacity-90 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="text-base md:text-xl opacity-90 max-w-2xl mx-auto font-medium leading-relaxed">
               Join thousands of happy patients in Angamaly. Book your consultation today and start your journey towards healthy, radiant skin.
             </p>
-            <div className="pt-8">
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/95 rounded-2xl md:rounded-[2rem] px-8 md:px-12 py-5 md:py-8 text-xl md:text-2xl font-headline shadow-2xl transition-all hover:scale-105 active:scale-95 group">
-                <Link href="/booking" className="flex items-center gap-3">
+            <div className="pt-4">
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/95 rounded-xl md:rounded-[2rem] px-6 md:px-12 py-4 md:py-8 text-lg md:text-2xl font-headline shadow-2xl transition-all hover:scale-105 active:scale-95 group">
+                <Link href="/booking" className="flex items-center gap-2 md:gap-3">
                   Book Your Appointment
-                  <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-2" />
+                  <ArrowRight className="h-5 w-5 md:h-7 md:w-7 transition-transform group-hover:translate-x-2" />
                 </Link>
               </Button>
             </div>
